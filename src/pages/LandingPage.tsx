@@ -9,7 +9,7 @@ export const LandingPage: React.FC = () => {
   const [showPreloader, setShowPreloader] = useState(true);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col selection:bg-[#4D9900] selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col selection:bg-[#35C759] selection:text-white transition-colors duration-200">
       {/* Landing Page Preloader (Without background, text removed, electric animation) */}
       {showPreloader && (
         <LandingPreloader onComplete={() => setShowPreloader(false)} />
@@ -30,9 +30,9 @@ export const LandingPage: React.FC = () => {
             <div className="hidden md:flex items-center gap-3 text-sm font-bold text-slate-600 dark:text-slate-300">
               <button
                 onClick={() => navigate('/ev')}
-                className="hover:text-[#4D9900] dark:hover:text-[#4D9900] transition flex items-center gap-2 cursor-pointer px-4 py-2 rounded-full hover:bg-[#EAF3E5] dark:hover:bg-slate-800"
+                className="hover:text-[#35C759] dark:hover:text-[#35C759] transition flex items-center gap-2 cursor-pointer px-4 py-2 rounded-full hover:bg-[#EAF3E5] dark:hover:bg-slate-800"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4D9900]"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#35C759]"></span>
                 <span>EV Vehicles</span>
               </button>
               <button
@@ -81,7 +81,7 @@ export const LandingPage: React.FC = () => {
             {/* CARD 1: EV (Electric Vehicles) */}
             <div
               onClick={() => navigate('/ev')}
-              className="group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#4D9900]/25 hover:border-[#4D9900] dark:border-lime-900/40 dark:hover:border-lime-500 p-3 sm:p-4 transition-all duration-300 hover:shadow-xl hover:shadow-[#4D9900]/15 hover:-translate-y-1 flex flex-col justify-between"
+              className="group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border-2 border-[#35C759]/25 hover:border-[#35C759] dark:border-lime-900/40 dark:hover:border-lime-500 p-3 sm:p-4 transition-all duration-300 hover:shadow-xl hover:shadow-[#35C759]/15 hover:-translate-y-1 flex flex-col justify-between"
             >
               {/* Picture Only - Compact Fit */}
               <div className="w-full rounded-2xl bg-[#f8fbf6] dark:bg-slate-800/60 flex items-center justify-center overflow-hidden p-2">
@@ -99,7 +99,7 @@ export const LandingPage: React.FC = () => {
                     e.stopPropagation();
                     navigate('/ev');
                   }}
-                  className="w-full py-3 rounded-full bg-[#4D9900] hover:bg-[#438300] dark:bg-lime-600 dark:hover:bg-lime-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm shadow-[#4D9900]/25 transition flex items-center justify-center gap-2 group-hover:shadow-md cursor-pointer focus:ring-2 focus:ring-lime-400"
+                  className="w-full py-3 rounded-full bg-[#35C759] hover:bg-[#2eb44e] dark:bg-lime-600 dark:hover:bg-lime-700 text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm shadow-[#35C759]/25 transition flex items-center justify-center gap-2 group-hover:shadow-md cursor-pointer focus:ring-2 focus:ring-lime-400"
                 >
                   <span>Explore EV</span>
                   <ArrowRight className="w-4 h-4" />

@@ -56,7 +56,7 @@ export const EVCSFooter: React.FC = () => {
             <div className="pt-1">
               <Link
                 to="/ev"
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#09170c] hover:bg-[#102916] border border-[#4D9900]/50 text-[#4D9900] hover:text-lime-300 text-sm font-bold transition shadow-sm"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#09170c] hover:bg-[#102916] border border-[#35C759]/50 text-[#35C759] hover:text-lime-300 text-sm font-bold transition shadow-sm"
               >
                 <span>Switch to EV Electric Vehicles</span>
                 <ArrowUpRight className="w-4 h-4" />

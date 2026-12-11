@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, ChevronsRight } from 'lucide-react';
-import { ThemeToggle } from '../common/ThemeToggle';
 
 export const EVCSNavbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,26 +53,23 @@ export const EVCSNavbar: React.FC = () => {
             ))}
           </div>
 
-          {/* Right: Theme Toggle & Join Dealership Button (Pill Buttons) */}
+          {/* Right: Join Dealership Button */}
           <div className="hidden sm:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-            <ThemeToggle />
-
             <button
               type="button"
               onClick={() => navigate('/evcs/contact')}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-full transition-all duration-200 shadow-md bg-[#082B59] hover:bg-[#062247] dark:bg-blue-600 dark:hover:bg-blue-700 text-white shadow-[#082B59]/20 hover:scale-[1.03] active:scale-95 cursor-pointer group"
+              className="inline-flex items-center gap-2.5 px-6 py-2.5 text-sm font-bold rounded-full transition-all duration-200 shadow-md bg-[#082B59] hover:bg-[#062247] dark:bg-blue-600 dark:hover:bg-blue-700 text-white shadow-[#082B59]/20 hover:scale-[1.03] active:scale-95 cursor-pointer group"
               title="Join Dealership"
             >
               <span>Join Dealership</span>
-              <span className="w-4 h-4 rounded-full bg-[#35C759] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="w-3 h-3" />
+              <span className="w-5 h-5 rounded-full bg-[#35C759] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
             </button>
           </div>
 
           {/* Mobile hamburger & controls */}
           <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
             <button
               type="button"
               onClick={() => navigate('/evcs/contact')}

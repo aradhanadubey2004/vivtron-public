@@ -15,13 +15,13 @@ input:-webkit-autofill:active {
 @layer base {
   :root {
     /* Brand Design Tokens */
-    /* 1. Premium EV Palette: Green (#4D9900), Dark Navy (#101828), White (#FFFFFF), Pale Green (#EAF3E5) */
-    --ev-green: #4D9900;
-    --ev-green-hover: #408000;
+    /* 1. Premium EV Palette: Green (#35C759), Dark Navy (#101828), White (#FFFFFF), Pale Green (#EAF3E5) */
+    --ev-green: #35C759;
+    --ev-green-hover: #2eb44e;
     --ev-navy: #101828;
     --ev-pale-green: #eaf3e5;
     --ev-pale-green-soft: #f4f9f0;
-    --ev-green-border: rgba(77, 153, 0, 0.3);
+    --ev-green-border: rgba(53, 199, 89, 0.3);
 
     /* 2. EVCS Palette: Deep Navy Blue (#082B59), Electric Green (#35C759), Pure White (#FFFFFF), Light Cool Grey (#F1F5F9) */
     --evcs-navy: #082B59;
@@ -104,13 +104,13 @@ input:-webkit-autofill:active {
 /* Light theme card helpers */
 .card-ev-light {
   background: #ffffff;
-  border: 1px solid rgba(77, 153, 0, 0.25);
-  box-shadow: 0 4px 20px -2px rgba(77, 153, 0, 0.08);
+  border: 1px solid rgba(53, 199, 89, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(53, 199, 89, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .card-ev-light:hover {
-  border-color: #4D9900;
-  box-shadow: 0 10px 25px -4px rgba(77, 153, 0, 0.18);
+  border-color: #35C759;
+  box-shadow: 0 10px 25px -4px rgba(53, 199, 89, 0.18);
 }
 
 .card-evcs-light {

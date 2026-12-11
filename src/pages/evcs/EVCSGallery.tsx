@@ -1,7 +1,7 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { EVCSNavbar } from '../../components/evcs/EVCSNavbar';
 import { EVCSFooter } from '../../components/evcs/EVCSFooter';
-import { Camera, Eye, X, ChevronLeft, ChevronRight, Zap } from 'lucide-react';
+import { Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface GalleryItem {
   id: number;
@@ -9,6 +9,7 @@ interface GalleryItem {
   category: 'stations' | 'hardware' | 'showrooms' | 'operations';
   categoryLabel: string;
   imageUrl: string;
+  imagePosition?: string;
   desc: string;
 }
 
@@ -17,6 +18,51 @@ export const EVCSGallery: React.FC = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const galleryItems: GalleryItem[] = [
+    {
+      id: 19,
+      title: 'Vivtron 120kW EVCS Grand Inauguration',
+      category: 'stations',
+      categoryLabel: 'Inauguration',
+      imageUrl: '/images/gallery/vivtron-station-launch-1.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Leadership and guests celebrating the grand inauguration of the Vivtron fast charging hub.',
+    },
+    {
+      id: 20,
+      title: 'Directors Inspecting Dual-Gun DC Charger',
+      category: 'hardware',
+      categoryLabel: 'Dual-Gun DC',
+      imageUrl: '/images/gallery/vivtron-station-directors-guns.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Vivtron founders showcasing high-speed dual CCS2 charging connectors at the launch event.',
+    },
+    {
+      id: 21,
+      title: 'Vivtron Fast Charging Hub Welcome Ceremony',
+      category: 'stations',
+      categoryLabel: 'Station Launch',
+      imageUrl: '/images/gallery/vivtron-station-launch-2.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Partners and dignitaries welcomed with floral bouquets at the newly launched Vivtron station.',
+    },
+    {
+      id: 22,
+      title: 'Vivtron 120kW Fast Charging Dispenser',
+      category: 'hardware',
+      categoryLabel: '120kW DC',
+      imageUrl: '/images/gallery/vivtron-120kw-charger-showcase.jpg',
+      imagePosition: 'center 20%',
+      desc: 'On-site showcase of Vivtron 120kW dual-gun commercial DC fast charging station.',
+    },
+    {
+      id: 23,
+      title: 'Vivtron Launch & Operations Team',
+      category: 'operations',
+      categoryLabel: 'Team',
+      imageUrl: '/images/gallery/vivtron-station-team.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Vivtron leadership and operations team gathered at the inaugurated charging facility.',
+    },
     {
       id: 1,
       title: 'Turnkey Commercial EV Charging Plaza',
@@ -208,17 +254,10 @@ export const EVCSGallery: React.FC = () => {
       <main className="flex-1 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Section */}
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#082B59]/10 dark:bg-blue-950/60 border border-[#082B59]/20 dark:border-blue-800/60 text-[#082B59] dark:text-blue-300 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4 shadow-xs">
-              <Camera className="w-4 h-4 text-[#35C759]" />
-              <span>EVCS Visual Archive & Infrastructure</span>
-            </div>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white font-heading tracking-tight">
               Vivtron <span className="text-[#082B59] dark:text-blue-400">Charging Infrastructure</span> Gallery
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              Explore our turnkey charging plazas, DC ultra-fast dispensers, network operations telemetry, and field deployment teams powering India's electric transition.
-            </p>
           </div>
 
           {/* Category Filter Tabs */}
@@ -241,16 +280,6 @@ export const EVCSGallery: React.FC = () => {
             ))}
           </div>
 
-          {/* Gallery Count Info */}
-          <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6 px-1">
-            <span className="font-medium">
-              Showing <span className="font-bold text-slate-800 dark:text-slate-200">{filteredItems.length}</span> photographs
-            </span>
-            <span className="text-xs hidden sm:inline-block text-[#35C759] font-bold">
-              • Click any image to view in High-Definition Lightbox
-            </span>
-          </div>
-
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
             {filteredItems.map((item, index) => (
@@ -265,15 +294,9 @@ export const EVCSGallery: React.FC = () => {
                     src={item.imageUrl}
                     alt={item.title}
                     loading="lazy"
+                    style={{ objectPosition: item.imagePosition || 'center' }}
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                   />
-                  {/* Category Pill Tag */}
-                  <div className="absolute top-3 left-3">
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/90 dark:bg-slate-900/90 text-[#082B59] dark:text-blue-400 shadow-sm backdrop-blur-xs">
-                      <Zap className="w-3 h-3 text-[#35C759]" />
-                      <span>{item.categoryLabel}</span>
-                    </span>
-                  </div>
 
                   {/* Hover Overlay with Eye Icon */}
                   <div className="absolute inset-0 bg-[#082B59]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
@@ -283,20 +306,11 @@ export const EVCSGallery: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Card Text Content */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#082B59] dark:group-hover:text-blue-400 transition-colors line-clamp-1 font-heading">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-[#082B59] dark:text-blue-400 font-bold">
-                    <span>View HD Photo</span>
-                    <span className="text-slate-400 font-mono">#{item.id}</span>
-                  </div>
+                {/* Card Title */}
+                <div className="px-5 py-4">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#082B59] dark:group-hover:text-blue-400 transition-colors line-clamp-1 font-heading">
+                    {item.title}
+                  </h3>
                 </div>
               </div>
             ))}

@@ -30,7 +30,8 @@ import {
   ArrowUpRight,
   Eye,
   X,
-  Maximize2
+  Maximize2,
+  Download
 } from 'lucide-react';
 
 interface ChargerProduct {
@@ -408,7 +409,7 @@ export const EVCSHome: React.FC = () => {
                   Experience dependable EV charging solutions engineered for modern mobility.
                 </p>
 
-                {/* Primary CTA Buttons (Get Started + Call Us Now with Phone Circle) */}
+                {/* Primary CTA Buttons (Get Started + Download the App with Green Circle) */}
                 <div
                   className="flex flex-wrap items-center justify-start gap-5 pt-2"
                   data-aos="fade-up"
@@ -425,15 +426,18 @@ export const EVCSHome: React.FC = () => {
                   </button>
 
                   <a
-                    href="tel:09511450719"
+                    href="https://play.google.com/store/search?q=vivtron+evcs&c=apps&hl=en"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-3.5 group cursor-pointer transition hover:opacity-90"
+                    title="Download Vivtron EVCS App on Play Store"
                   >
                     <div className="w-12 h-12 rounded-full bg-[#35C759] flex items-center justify-center text-white shadow-md shadow-[#35C759]/30 group-hover:scale-110 transition-transform">
-                      <Phone className="w-5 h-5 fill-white" />
+                      <Download className="w-5 h-5" />
                     </div>
                     <div className="text-left leading-tight">
-                      <p className="text-sm font-bold text-slate-900 tracking-wide">Call Us Now</p>
-                      <p className="text-xs text-slate-600 font-medium tracking-wider">09511450719</p>
+                      <p className="text-sm font-bold text-slate-900 tracking-wide">Download the App</p>
+                      <p className="text-xs text-slate-600 font-medium tracking-wider">Get on Google Play</p>
                     </div>
                   </a>
                 </div>
@@ -1067,7 +1071,7 @@ export const EVCSHome: React.FC = () => {
                     <h3 className="text-base sm:text-lg font-extrabold text-[#082B59] tracking-tight font-heading leading-tight">
                       {leader.name}
                     </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-[#35C759] mt-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
                       {leader.role}
                     </p>
                   </div>
@@ -1204,43 +1208,6 @@ export const EVCSHome: React.FC = () => {
                 >
                   <Phone className="w-4 h-4 text-[#35C759]" />
                   <span>Call Us Now: 09511450719</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================= */}
-        {/* DEALERSHIP BANNER (Deep Navy Blue #082B59) */}
-        {/* ========================================================= */}
-        <section className="py-16 bg-[#082B59] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-              <div className="space-y-2 max-w-2xl text-center lg:text-left" data-aos="fade-right" data-aos-duration="800">
-                <span className="px-3 py-1 rounded-full bg-white/10 text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">
-                  Partner With Us
-                </span>
-                <h3 className="text-2xl sm:text-4xl font-extrabold font-heading text-white">
-                  Vivtron EVCS Dealership Smart Business, Sustainable Future
-                </h3>
-                <p className="text-slate-200 text-sm leading-relaxed">
-                  Experience intelligent EV charging solutions designed for seamless travel, faster charging, real-time connectivity, and reliable performance.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-4 shrink-0" data-aos="fade-left" data-aos-duration="800">
-                <button
-                  onClick={() => navigate('/evcs/contact')}
-                  className="px-8 py-3.5 rounded-full bg-[#35C759] hover:bg-[#2eb44e] text-white font-extrabold text-sm shadow-xl transition hover:scale-105 cursor-pointer"
-                >
-                  Join Dealership
-                </button>
-                <a
-                  href="tel:09511450719"
-                  className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition flex items-center gap-2"
-                >
-                  <Phone className="w-4 h-4 text-[#35C759]" />
-                  <span>09511450719</span>
                 </a>
               </div>
             </div>

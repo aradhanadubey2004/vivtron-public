@@ -32,6 +32,7 @@ export const EVHome: React.FC = () => {
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(3);
   const [expandedVehicleId, setExpandedVehicleId] = useState<string | null>(null);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
 
   const realLeadership = [
     {
@@ -268,6 +269,16 @@ export const EVHome: React.FC = () => {
 
   const maxIndex = Math.max(0, realVehicles.length - itemsPerView);
 
+  useEffect(() => {
+    if (isCarouselPaused || selectedVehicle || fullScreenVehicle || maxIndex <= 0) {
+      return;
+    }
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isCarouselPaused, selectedVehicle, fullScreenVehicle, maxIndex]);
+
   const nextSlide = () => {
     setCarouselIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
@@ -293,7 +304,7 @@ export const EVHome: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#4D9900] selection:text-white">
+    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#35C759] selection:text-white">
       <EVNavbar />
 
       <main className="flex-1">
@@ -310,20 +321,20 @@ export const EVHome: React.FC = () => {
               {/* Soft Light Gradient Overlay for crystal clear typography on the left */}
               <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 sm:via-white/80 to-transparent"></div>
               {/* Ambient Brand Glow */}
-              <div className="absolute top-1/4 left-10 w-[550px] h-[350px] bg-[#4D9900]/10 rounded-full blur-[140px] pointer-events-none"></div>
+              <div className="absolute top-1/4 left-10 w-[550px] h-[350px] bg-[#35C759]/10 rounded-full blur-[140px] pointer-events-none"></div>
             </div>
 
             <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 relative z-10 w-full py-12 sm:py-16 lg:py-20">
               {/* Left Column Content over Image */}
               <div className="max-w-2xl text-left space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eaf3e5] border border-[#4D9900]/30 text-[#4D9900] text-xs sm:text-sm font-bold shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#4D9900]" />
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eaf3e5] border border-[#35C759]/30 text-[#35C759] text-xs sm:text-sm font-bold shadow-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-[#35C759]" />
                   <span className="tracking-wide">Powered By Navodaya Growth Pvt. Ltd.</span>
                 </div>
 
-                {/* Hero text: Dark Navy #101828 with Vibrant Green accent #4D9900 */}
+                {/* Hero text: Dark Navy #101828 with Vibrant Green accent #35C759 */}
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#101828] leading-[1.12] font-heading">
-                  Next-Generation Electric Vehicles <span className="text-[#4D9900]">Crafted for India</span>
+                  Next-Generation Electric Vehicles <span className="text-[#35C759]">Crafted for India</span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
@@ -334,7 +345,7 @@ export const EVHome: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
                   <button
                     onClick={() => navigate('/ev/products')}
-                    className="px-8 py-3.5 rounded-full bg-[#4D9900] hover:bg-[#408000] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#4D9900]/25 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                    className="px-8 py-3.5 rounded-full bg-[#082B59] hover:bg-[#062247] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#082B59]/25 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Explore 8 Vehicle Models</span>
                     <ArrowRight className="w-4 h-4" />
@@ -343,7 +354,7 @@ export const EVHome: React.FC = () => {
                     onClick={() => navigate('/ev/contact')}
                     className="px-8 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Gauge className="w-4 h-4 text-[#4D9900]" />
+                    <Gauge className="w-4 h-4 text-[#35C759]" />
                     <span>Book a Test Ride</span>
                   </button>
                 </div>
@@ -351,15 +362,15 @@ export const EVHome: React.FC = () => {
                 {/* Quick Trust Badges (Left-Aligned) */}
                 <div className="pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3 text-xs text-slate-700 font-medium">
                   <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-xs">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#4D9900]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#35C759]" />
                     <span>100% Indigenous</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-xs">
-                    <Shield className="w-3.5 h-3.5 text-[#4D9900]" />
+                    <Shield className="w-3.5 h-3.5 text-[#35C759]" />
                     <span>ARAI Tested</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-xs">
-                    <Zap className="w-3.5 h-3.5 text-[#4D9900]" />
+                    <Zap className="w-3.5 h-3.5 text-[#35C759]" />
                     <span>3-Year Battery Warranty</span>
                   </div>
                 </div>
@@ -374,22 +385,22 @@ export const EVHome: React.FC = () => {
             <div
               data-aos="fade-up"
               data-aos-duration="900"
-              className="max-w-5xl mx-auto rounded-3xl bg-white border-2 border-[#4D9900]/30 p-8 sm:p-12 shadow-2xl shadow-[#4D9900]/10 relative overflow-hidden"
+              className="max-w-5xl mx-auto rounded-3xl bg-white border-2 border-[#35C759]/30 p-8 sm:p-12 shadow-2xl shadow-[#35C759]/10 relative overflow-hidden"
             >
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div className="space-y-4 max-w-md">
-                  <div className="inline-block px-3 py-1 rounded-md bg-[#EAF3E5] text-[#4D9900] text-xs font-mono font-bold">
+                  <div className="inline-block px-3 py-1 rounded-md bg-[#EAF3E5] text-[#35C759] text-xs font-mono font-bold">
                     FEATURED MODEL: VIVTRON ROVER
                   </div>
                   <h2 className="text-3xl sm:text-4xl font-extrabold text-[#101828] font-heading">ROVER</h2>
-                  <p className="text-[#4D9900] text-xs font-bold uppercase tracking-wider">Ride the Spirit of Bharat</p>
+                  <p className="text-[#35C759] text-xs font-bold uppercase tracking-wider">Ride the Spirit of Bharat</p>
                   <p className="text-slate-600 text-sm leading-relaxed">
                     Powered by a robust 1000W 30H magnet motor and 12-tube 60V/72V dual-compatible controller. Built with front hydraulic telescopic shockers, 180mm front disc brake, reverse gear, and unbreakable PC lights.
                   </p>
 
                   <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 text-xs">
                     <div>
-                      <div className="text-xl font-extrabold text-[#4D9900] font-heading">1000W</div>
+                      <div className="text-xl font-extrabold text-[#35C759] font-heading">1000W</div>
                       <div className="text-[11px] text-slate-500 font-medium">Motor Power</div>
                     </div>
                     <div>
@@ -397,7 +408,7 @@ export const EVHome: React.FC = () => {
                       <div className="text-[11px] text-slate-500 font-medium">Loading Capacity</div>
                     </div>
                     <div>
-                      <div className="text-xl font-extrabold text-[#4D9900] font-heading">60V/72V</div>
+                      <div className="text-xl font-extrabold text-[#35C759] font-heading">60V/72V</div>
                       <div className="text-[11px] text-slate-500 font-medium">Dual Controller</div>
                     </div>
                   </div>
@@ -405,7 +416,7 @@ export const EVHome: React.FC = () => {
                   <div className="pt-2">
                     <button
                       onClick={() => setSelectedVehicle(realVehicles[0])}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-[#4D9900] hover:text-[#438300] transition cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#35C759] hover:text-[#2eb44e] transition cursor-pointer"
                     >
                       <span>View Full Rover Specifications</span>
                       <ChevronRight className="w-4 h-4" />
@@ -419,9 +430,9 @@ export const EVHome: React.FC = () => {
                     <img
                       src="/images/Rover.png"
                       alt="Vivtron Rover"
-                      className="max-h-72 w-auto object-contain filter drop-shadow-[0_15px_25px_rgba(77,153,0,0.25)] hover:scale-105 transition duration-300"
+                      className="max-h-72 w-auto object-contain filter drop-shadow-[0_15px_25px_rgba(53, 199, 89,0.25)] hover:scale-105 transition duration-300"
                     />
-                    <div className="absolute top-3 right-3 px-2 py-1 rounded bg-white border border-[#4D9900]/40 text-[10px] text-[#4D9900] font-bold shadow-sm">
+                    <div className="absolute top-3 right-3 px-2 py-1 rounded bg-white border border-[#35C759]/40 text-[10px] text-[#35C759] font-bold shadow-sm">
                       100% ELECTRIC
                     </div>
                   </div>
@@ -435,7 +446,7 @@ export const EVHome: React.FC = () => {
         <section className="py-16 bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#EAF3E5] text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">Engineered Excellence</span>
+              <span className="inline-block px-3 py-1 rounded-full bg-[#EAF3E5] text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">Engineered Excellence</span>
               <h3 className="text-3xl font-extrabold text-[#101828] mt-2 font-heading">Precision Component Details</h3>
               <p className="text-xs text-slate-600 mt-2">Every component is engineered for extreme durability on Indian terrains.</p>
             </div>
@@ -445,7 +456,7 @@ export const EVHome: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="100"
-                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#4D9900] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#35C759] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200/90 relative flex items-center justify-center shadow-xs">
@@ -458,7 +469,7 @@ export const EVHome: React.FC = () => {
                       DIGITAL CLUSTER
                     </div>
                   </div>
-                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#4D9900] transition-colors">
+                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#35C759] transition-colors">
                     Multi-Functional Digital Meter
                   </h4>
                   <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
@@ -471,7 +482,7 @@ export const EVHome: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="200"
-                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#4D9900] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#35C759] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200/90 relative flex items-center justify-center shadow-xs">
@@ -484,7 +495,7 @@ export const EVHome: React.FC = () => {
                       VENTILATED DISC
                     </div>
                   </div>
-                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#4D9900] transition-colors">
+                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#35C759] transition-colors">
                     Alloy Front Disc Brake
                   </h4>
                   <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
@@ -497,7 +508,7 @@ export const EVHome: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="300"
-                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#4D9900] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#35C759] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200/90 relative flex items-center justify-center shadow-xs">
@@ -510,7 +521,7 @@ export const EVHome: React.FC = () => {
                       HIGH INTENSITY
                     </div>
                   </div>
-                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#4D9900] transition-colors">
+                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#35C759] transition-colors">
                     Sporty LED Head Light
                   </h4>
                   <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
@@ -523,7 +534,7 @@ export const EVHome: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="400"
-                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#4D9900] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="p-4 sm:p-5 rounded-3xl bg-white border border-slate-200 hover:border-[#35C759] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-100 mb-4 border border-slate-200/90 relative flex items-center justify-center shadow-xs">
@@ -536,7 +547,7 @@ export const EVHome: React.FC = () => {
                       AERODYNAMIC
                     </div>
                   </div>
-                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#4D9900] transition-colors">
+                  <h4 className="text-base font-bold text-[#101828] group-hover:text-[#35C759] transition-colors">
                     Color-Matched Styling
                   </h4>
                   <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
@@ -554,7 +565,7 @@ export const EVHome: React.FC = () => {
             {/* Section Header with Carousel Navigation Buttons */}
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
-                <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">Models & Engineering</span>
+                <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">Models & Engineering</span>
                 <h3 className="text-3xl sm:text-4xl font-extrabold text-[#101828] mt-1 font-heading">
                   The Complete Vivtron EV Lineup
                 </h3>
@@ -568,7 +579,7 @@ export const EVHome: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={prevSlide}
-                    className="p-2.5 rounded-full bg-white border border-slate-200 text-[#101828] hover:text-[#4D9900] hover:border-[#4D9900] shadow-sm hover:shadow transition-all cursor-pointer"
+                    className="p-2.5 rounded-full bg-white border border-slate-200 text-[#101828] hover:text-[#35C759] hover:border-[#35C759] shadow-sm hover:shadow transition-all cursor-pointer"
                     aria-label="Previous Vehicles"
                     title="Previous Vehicles"
                   >
@@ -576,7 +587,7 @@ export const EVHome: React.FC = () => {
                   </button>
                   <button
                     onClick={nextSlide}
-                    className="p-2.5 rounded-full bg-white border border-slate-200 text-[#101828] hover:text-[#4D9900] hover:border-[#4D9900] shadow-sm hover:shadow transition-all cursor-pointer"
+                    className="p-2.5 rounded-full bg-white border border-slate-200 text-[#101828] hover:text-[#35C759] hover:border-[#35C759] shadow-sm hover:shadow transition-all cursor-pointer"
                     aria-label="Next Vehicles"
                     title="Next Vehicles"
                   >
@@ -586,7 +597,7 @@ export const EVHome: React.FC = () => {
 
                 <button
                   onClick={() => navigate('/ev/products')}
-                  className="text-[#4D9900] hover:text-[#408000] text-sm font-bold flex items-center gap-1.5 ml-2 transition"
+                  className="text-[#35C759] hover:text-[#2eb44e] text-sm font-bold flex items-center gap-1.5 ml-2 transition"
                 >
                   <span>Compare All Models</span>
                   <ChevronRight className="w-4 h-4" />
@@ -595,18 +606,24 @@ export const EVHome: React.FC = () => {
             </div>
 
             {/* Carousel Container (3 Columns on Desktop, 2 on Tablet, 1 on Mobile) */}
-            <div className="relative" data-aos="fade-up" data-aos-duration="900">
+            <div
+              className="relative"
+              data-aos="fade-up"
+              data-aos-duration="900"
+              onMouseEnter={() => setIsCarouselPaused(true)}
+              onMouseLeave={() => setIsCarouselPaused(false)}
+            >
               {/* Floating Side Arrow Buttons - Positioned outside the cards' borders */}
               <button
                 onClick={prevSlide}
-                className="hidden lg:flex absolute -left-14 xl:-left-16 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-200/90 text-[#101828] hover:text-[#4D9900] hover:border-[#4D9900] shadow-xl items-center justify-center transition-all hover:scale-110 cursor-pointer"
+                className="hidden lg:flex absolute -left-14 xl:-left-16 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-200/90 text-[#101828] hover:text-[#35C759] hover:border-[#35C759] shadow-xl items-center justify-center transition-all hover:scale-110 cursor-pointer"
                 aria-label="Previous Slide"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
               <button
                 onClick={nextSlide}
-                className="hidden lg:flex absolute -right-14 xl:-right-16 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-200/90 text-[#101828] hover:text-[#4D9900] hover:border-[#4D9900] shadow-xl items-center justify-center transition-all hover:scale-110 cursor-pointer"
+                className="hidden lg:flex absolute -right-14 xl:-right-16 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-slate-200/90 text-[#101828] hover:text-[#35C759] hover:border-[#35C759] shadow-xl items-center justify-center transition-all hover:scale-110 cursor-pointer"
                 aria-label="Next Slide"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -625,16 +642,16 @@ export const EVHome: React.FC = () => {
                       key={v.id}
                       className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-3 flex"
                     >
-                      <div className="w-full rounded-3xl bg-white border border-[#eaf3e5] hover:border-[#4D9900] p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-2xl hover:shadow-[#4D9900]/15 hover:-translate-y-1.5">
+                      <div className="w-full rounded-3xl bg-white border border-[#eaf3e5] hover:border-[#35C759] p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-2xl hover:shadow-[#35C759]/15 hover:-translate-y-1.5">
                         <div>
                           {/* Clean Vehicle Photo Container - Crisp White Studio Look */}
                           <div
                             onClick={() => setFullScreenVehicle(v)}
-                            className="h-52 w-full rounded-2xl bg-gradient-to-b from-white via-slate-50/70 to-white p-4 mb-5 flex items-center justify-center border border-slate-200/80 relative overflow-hidden group/img cursor-pointer hover:border-[#4D9900]/50 transition-all shadow-inner"
+                            className="h-52 w-full rounded-2xl bg-gradient-to-b from-white via-slate-50/70 to-white p-4 mb-5 flex items-center justify-center border border-slate-200/80 relative overflow-hidden group/img cursor-pointer hover:border-[#35C759]/50 transition-all shadow-inner"
                             title={`Click to view full image of ${v.name}`}
                           >
                             {/* Top Badges */}
-                            <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#eaf3e5] border border-[#4D9900]/25 text-[#4D9900] text-[10px] font-bold font-mono tracking-wide">
+                            <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#eaf3e5] border border-[#35C759]/25 text-[#35C759] text-[10px] font-bold font-mono tracking-wide">
                               100% ELECTRIC
                             </div>
 
@@ -642,7 +659,7 @@ export const EVHome: React.FC = () => {
                               <span className="opacity-0 group-hover/img:opacity-100 transition-opacity text-[10px] font-bold text-slate-600 bg-white/95 px-2 py-0.5 rounded-md border border-slate-200 shadow-xs">
                                 Full Image
                               </span>
-                              <div className="p-1.5 rounded-full bg-white border border-slate-200 text-slate-600 group-hover/img:text-[#4D9900] group-hover/img:border-[#4D9900] transition-colors shadow-xs">
+                              <div className="p-1.5 rounded-full bg-white border border-slate-200 text-slate-600 group-hover/img:text-[#35C759] group-hover/img:border-[#35C759] transition-colors shadow-xs">
                                 <ZoomIn className="w-3.5 h-3.5" />
                               </div>
                             </div>
@@ -663,14 +680,14 @@ export const EVHome: React.FC = () => {
                           {/* EV Name & Tagline */}
                           <div className="space-y-1 mb-3">
                             <div className="flex items-center justify-between">
-                              <h4 className="text-2xl font-black text-[#101828] font-heading tracking-tight group-hover:text-[#4D9900] transition-colors">
+                              <h4 className="text-2xl font-black text-[#101828] font-heading tracking-tight group-hover:text-[#35C759] transition-colors">
                                 {v.name}
                               </h4>
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#4D9900] bg-[#eaf3e5] px-2 py-0.5 rounded font-mono">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#35C759] bg-[#eaf3e5] px-2 py-0.5 rounded font-mono">
                                 {v.category.split(' ')[0]}
                               </span>
                             </div>
-                            <p className="text-xs text-[#4D9900] font-bold tracking-wide">{v.tagline}</p>
+                            <p className="text-xs text-[#35C759] font-bold tracking-wide">{v.tagline}</p>
                           </div>
 
                           {/* Quick Highlight Feature Badges */}
@@ -678,7 +695,7 @@ export const EVHome: React.FC = () => {
                             <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-mono font-semibold">
                               {v.motor.split(',')[0]}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md bg-[#eaf3e5] text-[#4D9900] text-[10px] font-mono font-semibold">
+                            <span className="px-2 py-0.5 rounded-md bg-[#eaf3e5] text-[#35C759] text-[10px] font-mono font-semibold">
                               {v.capacity.split(' ')[0]} {v.capacity.split(' ')[1]} Load
                             </span>
                             <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-mono font-semibold">
@@ -693,7 +710,7 @@ export const EVHome: React.FC = () => {
                                 {v.desc}
                               </p>
 
-                              <div className="p-3 rounded-xl bg-[#eaf3e5]/60 border border-[#4D9900]/25 space-y-2 text-[11px]">
+                              <div className="p-3 rounded-xl bg-[#eaf3e5]/60 border border-[#35C759]/25 space-y-2 text-[11px]">
                                 <div className="flex justify-between items-center">
                                   <span className="text-slate-600 font-medium">Loading Capacity:</span>
                                   <span className="font-bold text-[#101828]">{v.capacity}</span>
@@ -709,11 +726,11 @@ export const EVHome: React.FC = () => {
                           {/* Inline Toggle Button to Open/Close Specs on Card */}
                           <button
                             onClick={() => setExpandedVehicleId(expandedVehicleId === v.id ? null : v.id)}
-                            className="w-full mb-3 py-2 px-3 rounded-xl border border-slate-200 hover:border-[#4D9900]/50 hover:bg-[#eaf3e5]/40 text-slate-700 hover:text-[#4D9900] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                            className="w-full mb-3 py-2 px-3 rounded-xl border border-slate-200 hover:border-[#35C759]/50 hover:bg-[#eaf3e5]/40 text-slate-700 hover:text-[#35C759] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                           >
                             <span>{expandedVehicleId === v.id ? 'Hide Description & Specs' : 'View Description & Specs'}</span>
                             {expandedVehicleId === v.id ? (
-                              <ChevronUp className="w-4 h-4 text-[#4D9900]" />
+                              <ChevronUp className="w-4 h-4 text-[#35C759]" />
                             ) : (
                               <ChevronDown className="w-4 h-4 text-slate-500" />
                             )}
@@ -724,7 +741,7 @@ export const EVHome: React.FC = () => {
                         <div className="pt-2 flex items-center gap-2">
                           <button
                             onClick={() => setSelectedVehicle(v)}
-                            className="flex-1 py-3 px-4 rounded-xl bg-[#4D9900] hover:bg-[#408000] text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-md shadow-[#4D9900]/25 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer group/btn"
+                            className="flex-1 py-3 px-4 rounded-xl bg-[#082B59] hover:bg-[#062247] text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-md shadow-[#082B59]/25 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer group/btn"
                           >
                             <span>Explore {v.name}</span>
                             <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
@@ -733,7 +750,7 @@ export const EVHome: React.FC = () => {
                           <button
                             onClick={() => setFullScreenVehicle(v)}
                             title={`View full image of ${v.name}`}
-                            className="p-3 rounded-xl bg-[#eaf3e5] hover:bg-[#dfeada] text-[#101828] hover:text-[#4D9900] transition cursor-pointer"
+                            className="p-3 rounded-xl bg-[#eaf3e5] hover:bg-[#dfeada] text-[#101828] hover:text-[#35C759] transition cursor-pointer"
                             aria-label={`View full image of ${v.name}`}
                           >
                             <Maximize2 className="w-4 h-4" />
@@ -751,11 +768,10 @@ export const EVHome: React.FC = () => {
                   <button
                     key={idx}
                     onClick={() => setCarouselIndex(idx)}
-                    className={`transition-all duration-300 rounded-full cursor-pointer ${
-                      carouselIndex === idx
-                        ? 'w-8 h-2.5 bg-[#4D9900]'
-                        : 'w-2.5 h-2.5 bg-slate-300 hover:bg-slate-400'
-                    }`}
+                    className={`transition-all duration-300 rounded-full cursor-pointer ${carouselIndex === idx
+                      ? 'w-8 h-2.5 bg-[#35C759]'
+                      : 'w-2.5 h-2.5 bg-slate-300 hover:bg-slate-400'
+                      }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}
@@ -768,7 +784,7 @@ export const EVHome: React.FC = () => {
                 {/* Full Screen Top Bar */}
                 <div className="flex items-center justify-between w-full max-w-6xl mx-auto pb-4 border-b border-white/10 text-white">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#4F9A00] flex items-center justify-center font-black text-white shadow-lg text-lg">
+                    <div className="w-10 h-10 rounded-xl bg-[#35C759] flex items-center justify-center font-black text-white shadow-lg text-lg">
                       V
                     </div>
                     <div>
@@ -776,7 +792,7 @@ export const EVHome: React.FC = () => {
                         <h3 className="text-xl sm:text-2xl font-black font-heading tracking-tight">
                           VIVTRON {fullScreenVehicle.name}
                         </h3>
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#4F9A00]/20 text-[#4F9A00] border border-[#4F9A00]/40 text-[11px] font-mono font-bold">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#35C759]/20 text-[#35C759] border border-[#35C759]/40 text-[11px] font-mono font-bold">
                           {fullScreenVehicle.category}
                         </span>
                       </div>
@@ -795,7 +811,7 @@ export const EVHome: React.FC = () => {
                       }}
                       className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition border border-white/15 cursor-pointer"
                     >
-                      <Zap className="w-3.5 h-3.5 text-[#4F9A00]" />
+                      <Zap className="w-3.5 h-3.5 text-[#35C759]" />
                       <span>View Specifications</span>
                     </button>
 
@@ -813,7 +829,7 @@ export const EVHome: React.FC = () => {
                 <div className="relative w-full max-w-5xl mx-auto my-auto py-6 sm:py-8 flex items-center justify-center">
                   <button
                     onClick={prevFullScreenVehicle}
-                    className="absolute left-2 sm:left-4 z-20 p-3 rounded-full bg-white/15 hover:bg-[#4F9A00] text-white backdrop-blur-md transition-all shadow-xl hover:scale-110 cursor-pointer"
+                    className="absolute left-2 sm:left-4 z-20 p-3 rounded-full bg-white/15 hover:bg-[#35C759] text-white backdrop-blur-md transition-all shadow-xl hover:scale-110 cursor-pointer"
                     aria-label="Previous Vehicle"
                     title="Previous Vehicle"
                   >
@@ -822,7 +838,7 @@ export const EVHome: React.FC = () => {
 
                   <button
                     onClick={nextFullScreenVehicle}
-                    className="absolute right-2 sm:right-4 z-20 p-3 rounded-full bg-white/15 hover:bg-[#4F9A00] text-white backdrop-blur-md transition-all shadow-xl hover:scale-110 cursor-pointer"
+                    className="absolute right-2 sm:right-4 z-20 p-3 rounded-full bg-white/15 hover:bg-[#35C759] text-white backdrop-blur-md transition-all shadow-xl hover:scale-110 cursor-pointer"
                     aria-label="Next Vehicle"
                     title="Next Vehicle"
                   >
@@ -843,7 +859,7 @@ export const EVHome: React.FC = () => {
 
                     <div className="mt-4 pt-3 border-t border-slate-200/80 w-full flex flex-wrap items-center justify-between text-xs text-slate-500 font-mono">
                       <span>MODEL: <strong className="text-slate-800">{fullScreenVehicle.name}</strong></span>
-                      <span className="text-[#4F9A00] font-bold">{fullScreenVehicle.motor}</span>
+                      <span className="text-[#35C759] font-bold">{fullScreenVehicle.motor}</span>
                       <span>PAYLOAD: <strong className="text-slate-800">{fullScreenVehicle.capacity}</strong></span>
                     </div>
                   </div>
@@ -868,7 +884,7 @@ export const EVHome: React.FC = () => {
                         setFullScreenVehicle(null);
                         setSelectedVehicle(v);
                       }}
-                      className="px-6 py-2.5 rounded-full bg-[#4F9A00] hover:bg-[#438300] text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-[#4F9A00]/30 flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-full bg-[#35C759] hover:bg-[#2eb44e] text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-[#35C759]/30 flex items-center gap-2 cursor-pointer"
                     >
                       <span>Explore Specifications</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -885,7 +901,7 @@ export const EVHome: React.FC = () => {
                   {/* Modal Header */}
                   <div className="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50/80">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-[#4F9A00]/15 flex items-center justify-center text-[#4F9A00] shadow-xs">
+                      <div className="w-11 h-11 rounded-2xl bg-[#35C759]/15 flex items-center justify-center text-[#35C759] shadow-xs">
                         <Zap className="w-6 h-6" />
                       </div>
                       <div>
@@ -893,11 +909,11 @@ export const EVHome: React.FC = () => {
                           <h3 className="text-2xl font-black text-slate-900 font-heading">
                             VIVTRON {selectedVehicle.name}
                           </h3>
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#4F9A00]/10 text-[#4F9A00] text-[11px] font-mono font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#35C759]/10 text-[#35C759] text-[11px] font-mono font-bold">
                             {selectedVehicle.category}
                           </span>
                         </div>
-                        <p className="text-xs font-bold text-[#4F9A00] tracking-wide mt-0.5">
+                        <p className="text-xs font-bold text-[#35C759] tracking-wide mt-0.5">
                           {selectedVehicle.tagline}
                         </p>
                       </div>
@@ -929,14 +945,14 @@ export const EVHome: React.FC = () => {
                         className="max-h-56 sm:max-h-64 w-auto object-contain filter drop-shadow-lg group-hover/modalimg:scale-105 transition-transform"
                       />
                       <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200 text-xs text-slate-600 font-medium flex items-center gap-1.5 shadow-xs">
-                        <Maximize2 className="w-3.5 h-3.5 text-[#4F9A00]" />
+                        <Maximize2 className="w-3.5 h-3.5 text-[#35C759]" />
                         <span>View Full Screen</span>
                       </div>
                     </div>
 
                     {/* Prominent Overview & Description */}
-                    <div className="p-5 rounded-2xl bg-gradient-to-r from-[#eaf3e5]/80 via-[#eaf3e5]/50 to-white border border-[#4D9900]/25 shadow-xs">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#4D9900] uppercase tracking-wider mb-2">
+                    <div className="p-5 rounded-2xl bg-gradient-to-r from-[#eaf3e5]/80 via-[#eaf3e5]/50 to-white border border-[#35C759]/25 shadow-xs">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#35C759] uppercase tracking-wider mb-2">
                         <Sparkles className="w-4 h-4" />
                         <span>Flagship Engineering Overview</span>
                       </div>
@@ -947,8 +963,8 @@ export const EVHome: React.FC = () => {
 
                     {/* Primary Highlight Specs: Loading Capacity & Max Speed / Modes */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#4D9900]/30 shadow-sm flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#eaf3e5] text-[#4D9900] flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#35C759]/30 shadow-sm flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-[#eaf3e5] text-[#35C759] flex items-center justify-center shrink-0 shadow-xs">
                           <Shield className="w-6 h-6" />
                         </div>
                         <div>
@@ -961,8 +977,8 @@ export const EVHome: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#4D9900]/30 shadow-sm flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[#eaf3e5] text-[#4D9900] flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#35C759]/30 shadow-sm flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-[#eaf3e5] text-[#35C759] flex items-center justify-center shrink-0 shadow-xs">
                           <Gauge className="w-6 h-6" />
                         </div>
                         <div>
@@ -1013,7 +1029,7 @@ export const EVHome: React.FC = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {selectedVehicle.features?.map((f: string, i: number) => (
                           <div key={i} className="flex items-center gap-2.5 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200/60">
-                            <CheckCircle2 className="w-4 h-4 text-[#4F9A00] shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-[#35C759] shrink-0" />
                             <span>{f}</span>
                           </div>
                         ))}
@@ -1028,7 +1044,7 @@ export const EVHome: React.FC = () => {
                         setSelectedVehicle(null);
                         navigate('/ev/products');
                       }}
-                      className="text-xs sm:text-sm font-bold text-[#4F9A00] hover:text-[#438300] transition flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs sm:text-sm font-bold text-[#35C759] hover:text-[#2eb44e] transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Compare All 8 Models in Catalog</span>
                       <ArrowRight className="w-4 h-4" />
@@ -1046,7 +1062,7 @@ export const EVHome: React.FC = () => {
                           setSelectedVehicle(null);
                           navigate('/ev/contact');
                         }}
-                        className="px-6 py-2.5 rounded-full bg-[#4F9A00] hover:bg-[#438300] text-white text-xs sm:text-sm font-bold transition shadow-md shadow-[#4F9A00]/25 flex items-center gap-2 cursor-pointer"
+                        className="px-6 py-2.5 rounded-full bg-[#35C759] hover:bg-[#2eb44e] text-white text-xs sm:text-sm font-bold transition shadow-md shadow-[#35C759]/25 flex items-center gap-2 cursor-pointer"
                       >
                         <Gauge className="w-4 h-4" />
                         <span>Book a Test Ride</span>
@@ -1064,7 +1080,7 @@ export const EVHome: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <span className="text-[#4F9A00] text-xs font-bold uppercase tracking-wider font-mono">Welcome to Vivtron</span>
+                <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">Welcome to Vivtron</span>
                 <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">
                   Ride the Spirit of Bharat
                 </h3>
@@ -1077,7 +1093,7 @@ export const EVHome: React.FC = () => {
 
                 <div className="mt-8 grid grid-cols-3 gap-4 text-center" data-aos="fade-up" data-aos-duration="800">
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-2xl font-extrabold text-[#4F9A00] font-heading">
+                    <div className="text-2xl font-extrabold text-[#35C759] font-heading">
                       <AnimatedCounter end={2016} start={1990} duration={1600} />
                     </div>
                     <div className="text-[11px] text-slate-600 font-medium">Incorporation Year</div>
@@ -1089,7 +1105,7 @@ export const EVHome: React.FC = () => {
                     <div className="text-[11px] text-slate-600 font-medium">Indigenous Tech</div>
                   </div>
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-2xl font-extrabold text-[#4F9A00] font-heading">Lucknow</div>
+                    <div className="text-2xl font-extrabold text-[#35C759] font-heading">Lucknow</div>
                     <div className="text-[11px] text-slate-600 font-medium">Headquarters</div>
                   </div>
                 </div>
@@ -1097,15 +1113,15 @@ export const EVHome: React.FC = () => {
                 <div className="mt-6 flex flex-wrap items-center gap-4">
                   <button
                     onClick={() => navigate('/ev/about')}
-                    className="px-8 py-3.5 rounded-full bg-[#4F9A00] hover:bg-[#438300] text-white font-bold text-xs uppercase tracking-wider transition shadow-md shadow-[#4F9A00]/20"
+                    className="px-8 py-3.5 rounded-full bg-[#35C759] hover:bg-[#2eb44e] text-white font-bold text-xs uppercase tracking-wider transition shadow-md shadow-[#35C759]/20"
                   >
                     Learn About Our Mission
                   </button>
                   <a
                     href="tel:9511450719"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-[#4F9A00]"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-[#35C759]"
                   >
-                    <Phone className="w-4 h-4 text-[#4F9A00]" />
+                    <Phone className="w-4 h-4 text-[#35C759]" />
                     <span>+91 9511450719</span>
                   </a>
                 </div>
@@ -1133,7 +1149,7 @@ export const EVHome: React.FC = () => {
             <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up" data-aos-duration="800">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading tracking-tight">
                 <span className="text-[#101828]">Company </span>
-                <span className="text-[#4D9900]">Leadership</span>
+                <span className="text-[#35C759]">Leadership</span>
               </h2>
             </div>
 
@@ -1144,7 +1160,7 @@ export const EVHome: React.FC = () => {
                   data-aos={leader.aos}
                   data-aos-duration="1000"
                   data-aos-easing="ease-out-cubic"
-                  className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 text-center flex flex-col items-center shadow-md shadow-slate-200/40 hover:shadow-xl hover:shadow-[#4D9900]/10 hover:-translate-y-1 transition-all duration-300"
+                  className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 text-center flex flex-col items-center shadow-md shadow-slate-200/40 hover:shadow-xl hover:shadow-[#35C759]/10 hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Photo Container */}
                   <div className="w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100">
@@ -1161,7 +1177,7 @@ export const EVHome: React.FC = () => {
                     <h3 className="text-base sm:text-lg font-extrabold text-[#101828] tracking-tight font-heading leading-tight">
                       {leader.name}
                     </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-[#4D9900] mt-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
                       {leader.role}
                     </p>
                   </div>
@@ -1172,7 +1188,7 @@ export const EVHome: React.FC = () => {
                       href={leader.facebook}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="Facebook"
                     >
                       f
@@ -1181,7 +1197,7 @@ export const EVHome: React.FC = () => {
                       href={leader.twitter}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="X / Twitter"
                     >
                       𝕏
@@ -1190,7 +1206,7 @@ export const EVHome: React.FC = () => {
                       href={leader.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="LinkedIn"
                     >
                       in
@@ -1199,17 +1215,17 @@ export const EVHome: React.FC = () => {
                       href={leader.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white flex items-center justify-center transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white flex items-center justify-center transition shadow-xs"
                       title="Instagram"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                  </a>
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -1217,7 +1233,7 @@ export const EVHome: React.FC = () => {
         <section className="py-20 bg-slate-50 border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-[#4F9A00] text-xs font-bold uppercase tracking-wider">Experience Vivtron</span>
+              <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider">Experience Vivtron</span>
               <h3 className="text-3xl font-extrabold text-slate-900 mt-1 font-heading">Our Showrooms & Dealership Network</h3>
               <p className="text-xs text-slate-600 mt-2">Visit one of our verified dealerships across India to experience Vivtron in person.</p>
             </div>

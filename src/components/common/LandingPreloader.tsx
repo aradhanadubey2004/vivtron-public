@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface LandingPreloaderProps {
   onComplete?: () => void;
@@ -56,7 +56,7 @@ export const LandingPreloader: React.FC<LandingPreloaderProps> = ({
     >
       <div className="relative flex flex-col items-center justify-center p-6 sm:p-8">
         {/* Soft Radial Electric Aura (Without any solid background) */}
-        <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#082B59]/20 via-[#4D9900]/25 to-emerald-400/20 blur-3xl animate-pulse pointer-events-none" />
+        <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#082B59]/20 via-[#35C759]/25 to-emerald-400/20 blur-3xl animate-pulse pointer-events-none" />
 
         {/* Circular Charging Ring & Emblem Container */}
         <div className="relative flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44">
@@ -66,7 +66,7 @@ export const LandingPreloader: React.FC<LandingPreloaderProps> = ({
               <linearGradient id="preloader-electric-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#082B59" />
                 <stop offset="50%" stopColor="#00A884" />
-                <stop offset="100%" stopColor="#4D9900" />
+                <stop offset="100%" stopColor="#35C759" />
               </linearGradient>
             </defs>
             {/* Subtle background track */}
@@ -95,14 +95,14 @@ export const LandingPreloader: React.FC<LandingPreloaderProps> = ({
           </svg>
 
           {/* Outer Subtle Spinning Spark Dots */}
-          <div className="absolute inset-[-10px] rounded-full border border-dashed border-[#4D9900]/30 dark:border-[#4D9900]/40 animate-[spin_8s_linear_infinite_reverse] pointer-events-none" />
+          <div className="absolute inset-[-10px] rounded-full border border-dashed border-[#35C759]/30 dark:border-[#35C759]/40 animate-[spin_8s_linear_infinite_reverse] pointer-events-none" />
 
           {/* Clean Transparent Emblem (No Background, No Text) */}
           <div className="relative z-10 flex items-center justify-center p-3 sm:p-4">
             <img
               src="/images/vivtron-emblem-clean.png"
               alt="Vivtron Emblem"
-              className="w-24 h-24 sm:w-30 sm:h-30 object-contain drop-shadow-[0_8px_24px_rgba(77,153,0,0.35)] dark:drop-shadow-[0_8px_24px_rgba(53,199,89,0.45)] animate-[pulse_2.2s_ease-in-out_infinite]"
+              className="w-24 h-24 sm:w-30 sm:h-30 object-contain drop-shadow-[0_8px_24px_rgba(53, 199, 89,0.35)] dark:drop-shadow-[0_8px_24px_rgba(53,199,89,0.45)] animate-[pulse_2.2s_ease-in-out_infinite]"
             />
           </div>
         </div>
@@ -111,7 +111,7 @@ export const LandingPreloader: React.FC<LandingPreloaderProps> = ({
         <div className="mt-8 flex flex-col items-center gap-2">
           <div className="w-36 sm:w-44 h-1.5 bg-slate-200/80 dark:bg-slate-800/80 rounded-full overflow-hidden shadow-inner p-[1px]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#082B59] via-[#00A884] to-[#4D9900] shadow-[0_0_12px_rgba(77,153,0,0.8)] transition-all duration-100 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-[#082B59] via-[#00A884] to-[#35C759] shadow-[0_0_12px_rgba(53, 199, 89,0.8)] transition-all duration-100 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>

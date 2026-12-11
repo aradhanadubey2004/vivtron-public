@@ -23,7 +23,7 @@ export const EVFooter: React.FC = () => {
                 />
               </div>
               <span className="text-white font-extrabold text-xl tracking-wider font-heading">
-                VIVTRON <span className="text-[#4D9900]">EV</span>
+                VIVTRON <span className="text-[#35C759]">EV</span>
               </span>
             </div>
 
@@ -56,23 +56,23 @@ export const EVFooter: React.FC = () => {
             </h4>
             <ul className="space-y-4 text-sm sm:text-[15px]">
               <li>
-                <Link to="/ev/about" className="text-slate-300 hover:text-[#4D9900] transition-colors flex items-center gap-2 font-medium group">
-                  <span className="text-[#4D9900] font-bold group-hover:translate-x-0.5 transition-transform">»</span> About Us
+                <Link to="/ev/about" className="text-slate-300 hover:text-[#35C759] transition-colors flex items-center gap-2 font-medium group">
+                  <span className="text-[#35C759] font-bold group-hover:translate-x-0.5 transition-transform">»</span> About Us
                 </Link>
               </li>
               <li>
-                <Link to="/ev/products" className="text-slate-300 hover:text-[#4D9900] transition-colors flex items-center gap-2 font-medium group">
-                  <span className="text-[#4D9900] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Products
+                <Link to="/ev/products" className="text-slate-300 hover:text-[#35C759] transition-colors flex items-center gap-2 font-medium group">
+                  <span className="text-[#35C759] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Products
                 </Link>
               </li>
               <li>
-                <Link to="/ev/gallery" className="text-slate-300 hover:text-[#4D9900] transition-colors flex items-center gap-2 font-medium group">
-                  <span className="text-[#4D9900] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Gallery
+                <Link to="/ev/gallery" className="text-slate-300 hover:text-[#35C759] transition-colors flex items-center gap-2 font-medium group">
+                  <span className="text-[#35C759] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/ev/contact" className="text-slate-300 hover:text-[#4D9900] transition-colors flex items-center gap-2 font-medium group">
-                  <span className="text-[#4D9900] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Contact Us
+                <Link to="/ev/contact" className="text-slate-300 hover:text-[#35C759] transition-colors flex items-center gap-2 font-medium group">
+                  <span className="text-[#35C759] font-bold group-hover:translate-x-0.5 transition-transform">»</span> Contact Us
                 </Link>
               </li>
               <li>
@@ -94,7 +94,7 @@ export const EVFooter: React.FC = () => {
 
             <div className="space-y-3.5 text-sm sm:text-[15px] text-slate-300">
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#4D9900] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#35C759] shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   Gate No. 450 KA, Chand Saray,<br />
                   Gosaiganj, Near Amroha Dhaba,<br />
@@ -104,14 +104,14 @@ export const EVFooter: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3.5">
-                <Phone className="w-5 h-5 text-[#4D9900] shrink-0" />
+                <Phone className="w-5 h-5 text-[#35C759] shrink-0" />
                 <a href="tel:9511450719" className="hover:text-white transition font-medium">
                   Tel.: 9511450719 / +91 8929933680
                 </a>
               </div>
 
               <div className="flex items-center gap-3.5">
-                <Mail className="w-5 h-5 text-[#4D9900] shrink-0" />
+                <Mail className="w-5 h-5 text-[#35C759] shrink-0" />
                 <a href="mailto:navodayahrs@gmail.com" className="hover:text-white transition font-medium">
                   Email: navodayahrs@gmail.com
                 </a>

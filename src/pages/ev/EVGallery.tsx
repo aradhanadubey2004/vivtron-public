@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { EVNavbar } from '../../components/ev/EVNavbar';
 import { EVFooter } from '../../components/ev/EVFooter';
-import { Camera, Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface GalleryItem {
   id: number;
@@ -9,6 +9,7 @@ interface GalleryItem {
   category: 'showrooms' | 'vehicles' | 'production' | 'tech';
   categoryLabel: string;
   imageUrl: string;
+  imagePosition?: string;
   desc: string;
 }
 
@@ -16,8 +17,53 @@ export const EVGallery: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // 23 Authentic Vivtron Photographs from Showrooms, Production Floor, Fleet and Vehicle Hardware
+  // 28 Authentic Vivtron Photographs from Showrooms, Production Floor, Fleet and Station Launches
   const galleryItems: GalleryItem[] = [
+    {
+      id: 24,
+      title: 'Vivtron 120kW EVCS Grand Inauguration',
+      category: 'showrooms',
+      categoryLabel: 'Event',
+      imageUrl: '/images/gallery/vivtron-station-launch-1.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Leadership and guests celebrating the grand inauguration of the Vivtron fast charging hub.',
+    },
+    {
+      id: 25,
+      title: 'Directors Inspecting Dual-Gun DC Charger',
+      category: 'tech',
+      categoryLabel: 'Technology',
+      imageUrl: '/images/gallery/vivtron-station-directors-guns.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Vivtron founders showcasing high-speed dual CCS2 charging connectors at the launch event.',
+    },
+    {
+      id: 26,
+      title: 'Vivtron Fast Charging Hub Welcome Ceremony',
+      category: 'showrooms',
+      categoryLabel: 'Event',
+      imageUrl: '/images/gallery/vivtron-station-launch-2.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Partners and dignitaries welcomed with floral bouquets at the newly launched Vivtron station.',
+    },
+    {
+      id: 27,
+      title: 'Vivtron 120kW Fast Charging Dispenser',
+      category: 'tech',
+      categoryLabel: 'Technology',
+      imageUrl: '/images/gallery/vivtron-120kw-charger-showcase.jpg',
+      imagePosition: 'center 20%',
+      desc: 'On-site showcase of Vivtron 120kW dual-gun commercial DC fast charging station.',
+    },
+    {
+      id: 28,
+      title: 'Vivtron Launch & Operations Team',
+      category: 'showrooms',
+      categoryLabel: 'Team',
+      imageUrl: '/images/gallery/vivtron-station-team.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Vivtron leadership and engineering team gathered at the inaugurated charging facility.',
+    },
     {
       id: 1,
       title: 'Vivtron Flagship Showroom & Grand Launch',
@@ -205,7 +251,7 @@ export const EVGallery: React.FC = () => {
   ];
 
   const categories = [
-    { id: 'all', label: 'All Photos (23)' },
+    { id: 'all', label: 'All Photos (28)' },
     { id: 'showrooms', label: 'Showrooms & Dealerships' },
     { id: 'vehicles', label: 'Electric Vehicles & Fleet' },
     { id: 'production', label: 'Factory & Assembly' },
@@ -239,26 +285,17 @@ export const EVGallery: React.FC = () => {
   const currentLightboxItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <div className="min-h-screen bg-[#F9FCF5] dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans selection:bg-[#4D9900] selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[#F9FCF5] dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans selection:bg-[#35C759] selection:text-white transition-colors duration-200">
       <EVNavbar />
 
       <main className="flex-1 pb-20">
         {/* Hero Header Banner */}
-        <section className="bg-[#022353] dark:bg-slate-900 text-white py-16 sm:py-20 px-4 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#4D9900_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <section className="bg-[#022353] dark:bg-slate-900 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#35C759_1px,transparent_1px)] [background-size:16px_16px]"></div>
           <div className="max-w-4xl mx-auto text-center relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-lime-300 border border-white/15 backdrop-blur-md mb-4">
-              <Camera className="w-3.5 h-3.5" />
-              <span>Real Media & Field Installations</span>
-            </span>
-
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-heading mt-2 mb-4">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-heading">
               Vivtron Electric Vehicles Gallery
             </h1>
-
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Explore authentic photographs from our factory assembly floors, authorized dealership showrooms, vehicle fleets, and cutting-edge electric hardware components.
-            </p>
           </div>
         </section>
 
@@ -274,20 +311,14 @@ export const EVGallery: React.FC = () => {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer shadow-xs ${
                     active
-                      ? 'bg-[#4D9900] text-white shadow-md shadow-[#4D9900]/25 scale-105'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-[#4D9900] dark:hover:text-lime-400 border border-slate-200 dark:border-slate-700 hover:border-[#4D9900]/40'
+                      ? 'bg-[#35C759] text-white shadow-md shadow-[#35C759]/25 scale-105'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-[#35C759] dark:hover:text-lime-400 border border-slate-200 dark:border-slate-700 hover:border-[#35C759]/40'
                   }`}
                 >
                   {cat.label}
                 </button>
               );
             })}
-          </div>
-
-          {/* Results Count */}
-          <div className="flex items-center justify-between mb-6 px-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>Showing <strong className="text-slate-900 dark:text-white font-bold">{filteredItems.length}</strong> photo{filteredItems.length === 1 ? '' : 's'}</span>
-            <span className="hidden sm:inline">Click any photo to view full resolution in Lightbox</span>
           </div>
 
           {/* Gallery Grid */}
@@ -303,36 +334,22 @@ export const EVGallery: React.FC = () => {
                   <img
                     src={item.imageUrl}
                     alt={item.title}
+                    style={{ objectPosition: item.imagePosition || 'center' }}
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                     loading="lazy"
                   />
 
-                  {/* Category Pill Tag */}
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-[#022353]/90 text-white backdrop-blur-md shadow-sm">
-                    {item.categoryLabel}
-                  </span>
-
                   {/* Eye View Indicator */}
-                  <div className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-[#4D9900] text-white flex items-center justify-center shadow-lg shadow-black/25 opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-200">
+                  <div className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-[#35C759] text-white flex items-center justify-center shadow-lg shadow-black/25 opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-200">
                     <Eye className="w-5 h-5" />
                   </div>
                 </div>
 
-                {/* Card Details */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-[#4D9900] dark:group-hover:text-lime-400 transition-colors line-clamp-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-[#4D9900] dark:text-lime-400 font-bold">
-                    <span>View Image</span>
-                    <span>→</span>
-                  </div>
+                {/* Card Title */}
+                <div className="px-5 py-4">
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-[#35C759] dark:group-hover:text-lime-400 transition-colors line-clamp-1">
+                    {item.title}
+                  </h3>
                 </div>
               </div>
             ))}
@@ -402,7 +419,7 @@ export const EVGallery: React.FC = () => {
             {/* Description Details */}
             <div className="p-6 sm:p-7 bg-white dark:bg-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-lime-100 text-[#4D9900] dark:bg-lime-950 dark:text-lime-300 mb-2">
+                <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-lime-100 text-[#35C759] dark:bg-lime-950 dark:text-lime-300 mb-2">
                   {currentLightboxItem.categoryLabel}
                 </span>
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white font-heading">

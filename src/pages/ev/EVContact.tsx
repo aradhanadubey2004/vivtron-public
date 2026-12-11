@@ -59,21 +59,18 @@ export const EVContact: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#4D9900] selection:text-white">
+    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#35C759] selection:text-white">
       <EVNavbar />
 
       <main className="flex-1 py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF3E5] text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#EAF3E5] text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">
               Get in Touch • Ride the Spirit of Bharat
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#101828] mt-2 font-heading">
               Contact Vivtron EV & Dealership Network
             </h1>
-            <p className="mt-4 text-base text-slate-600">
-              Book a personalized vehicle test ride, apply for authorized dealership rights, or speak directly with our corporate engineering teams in Noida.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -86,18 +83,18 @@ export const EVContact: React.FC = () => {
                 className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-[#101828]">Corporate Office</h3>
-                    <p className="text-xs font-extrabold text-[#4D9900] tracking-wide uppercase">VIVTRON</p>
+                    <p className="text-xs font-extrabold text-[#35C759] tracking-wide uppercase">VIVTRON</p>
                   </div>
                 </div>
 
                 <div className="space-y-4 text-xs text-slate-700">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#4D9900] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#35C759] shrink-0 mt-0.5" />
                     <div>
                       <strong className="text-[#101828] block mb-0.5">Corporate Office Address</strong>
                       <span className="leading-relaxed">
@@ -107,27 +104,27 @@ export const EVContact: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Phone className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#35C759] shrink-0" />
                     <div>
                       <strong className="text-[#101828] block mb-0.5">Tel. / Phone</strong>
-                      <a href="tel:+9193057334389" className="hover:text-[#4D9900] font-semibold text-slate-900 transition">
+                      <a href="tel:+9193057334389" className="hover:text-[#35C759] font-semibold text-slate-900 transition">
                         +91 93057334389
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Mail className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <Mail className="w-4 h-4 text-[#35C759] shrink-0" />
                     <div>
                       <strong className="text-[#101828] block mb-0.5">Email</strong>
-                      <a href="mailto:growthnvodya@gmail.com" className="hover:text-[#4D9900] font-semibold text-slate-900 transition">
-                        growthnvodya@gmail.com
+                      <a href="mailto:support@vivtronevcs.com" className="hover:text-[#35C759] font-semibold text-slate-900 transition">
+                        support@vivtronevcs.com
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <Clock className="w-4 h-4 text-[#35C759] shrink-0" />
                     <div>
                       <strong className="text-[#101828] block mb-0.5">Working Hours</strong>
                       <span>Monday - Saturday: 9:30 AM to 6:30 PM IST</span>
@@ -141,27 +138,27 @@ export const EVContact: React.FC = () => {
                 data-aos="fade-right"
                 data-aos-duration="800"
                 data-aos-delay="150"
-                className="p-6 rounded-2xl bg-[#EAF3E5]/70 border border-[#4D9900]/30 shadow-sm"
+                className="p-6 rounded-2xl bg-[#EAF3E5]/70 border border-[#35C759]/30 shadow-sm"
               >
-                <div className="flex items-center gap-2 text-[#4D9900] mb-3">
+                <div className="flex items-center gap-2 text-[#35C759] mb-3">
                   <Sparkles className="w-5 h-5" />
                   <h4 className="font-bold text-sm text-[#101828]">Why Become an Authorized Dealership?</h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-700">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#35C759] shrink-0" />
                     <span>Exclusive territorial showroom distribution rights</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#35C759] shrink-0" />
                     <span>High gross dealer margins on both vehicles and spare parts</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#35C759] shrink-0" />
                     <span>Free service technician training & marketing collateral</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#4D9900] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#35C759] shrink-0" />
                     <span>Financing tie-ups with Digiipay & leading NBFCs</span>
                   </li>
                 </ul>
@@ -175,12 +172,9 @@ export const EVContact: React.FC = () => {
                 data-aos-duration="900"
                 className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl"
               >
-                <h3 className="text-2xl font-bold text-[#101828] mb-1 font-heading">
+                <h3 className="text-2xl font-bold text-[#101828] mb-6 font-heading">
                   Submit Your Booking or Inquiry
                 </h3>
-                <p className="text-xs text-slate-500 mb-6">
-                  Please provide your contact information below. Our dealership manager will get in touch within 2 business hours.
-                </p>
 
                 {successMsg && (
                   <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center gap-2.5">
@@ -200,12 +194,12 @@ export const EVContact: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Inquiry Type <span className="text-[#4D9900]">*</span>
+                        Inquiry Type <span className="text-[#35C759]">*</span>
                       </label>
                       <select
                         value={formData.inquiryType}
                         onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       >
                         <option value="Test Ride">Book a Test Ride</option>
                         <option value="Dealership">Apply for Authorized Dealership</option>
@@ -221,7 +215,7 @@ export const EVContact: React.FC = () => {
                       <select
                         value={formData.model}
                         onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       >
                         <option value="ROVER (1000W)">ROVER (1000W Flagship)</option>
                         <option value="COOPER">COOPER Urban Scooter</option>
@@ -238,7 +232,7 @@ export const EVContact: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Full Name <span className="text-[#4D9900]">*</span>
+                        Full Name <span className="text-[#35C759]">*</span>
                       </label>
                       <input
                         type="text"
@@ -246,13 +240,13 @@ export const EVContact: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rajesh Sharma"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Phone Number <span className="text-[#4D9900]">*</span>
+                        Phone Number <span className="text-[#35C759]">*</span>
                       </label>
                       <input
                         type="tel"
@@ -260,7 +254,7 @@ export const EVContact: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="e.g. +91 98765 43210"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       />
                     </div>
                   </div>
@@ -268,7 +262,7 @@ export const EVContact: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Email Address <span className="text-[#4D9900]">*</span>
+                        Email Address <span className="text-[#35C759]">*</span>
                       </label>
                       <input
                         type="email"
@@ -276,13 +270,13 @@ export const EVContact: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="rajesh@example.com"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">
-                        State & City <span className="text-[#4D9900]">*</span>
+                        State & City <span className="text-[#35C759]">*</span>
                       </label>
                       <input
                         type="text"
@@ -290,7 +284,7 @@ export const EVContact: React.FC = () => {
                         value={formData.stateCity}
                         onChange={(e) => setFormData({ ...formData, stateCity: e.target.value })}
                         placeholder="e.g. Noida, Uttar Pradesh"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                       />
                     </div>
                   </div>
@@ -304,14 +298,14 @@ export const EVContact: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Please mention your preferred test ride time or showroom location..."
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#4D9900] focus:ring-1 focus:ring-[#4D9900]"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs focus:outline-none focus:border-[#35C759] focus:ring-1 focus:ring-[#35C759]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 rounded-xl bg-[#4D9900] hover:bg-[#438300] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#4D9900]/25 transition hover:scale-[1.01] flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-[#35C759] hover:bg-[#2eb44e] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#35C759]/25 transition hover:scale-[1.01] flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {loading ? (
                       <span>Submitting...</span>

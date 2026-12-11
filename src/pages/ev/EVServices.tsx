@@ -8,13 +8,13 @@ export const EVServices: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#4D9900] selection:text-white">
+    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#35C759] selection:text-white">
       <EVNavbar />
 
       <main className="flex-1 py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">Ownership Experience</span>
+            <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">Ownership Experience</span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#101828] mt-2 font-heading">
               World-Class Service at Every Mile
             </h1>
@@ -24,8 +24,8 @@ export const EVServices: React.FC = () => {
           </div>
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Radio className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Over-The-Air Upgrades</h3>
@@ -34,8 +34,8 @@ export const EVServices: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Wrench className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Mobile Service Valet</h3>
@@ -44,8 +44,8 @@ export const EVServices: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Battery Shield Warranty</h3>
@@ -54,8 +54,8 @@ export const EVServices: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Headphones className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">24/7 Roadside Telematics</h3>
@@ -64,8 +64,8 @@ export const EVServices: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Palette className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Vivtron Atelier Customization</h3>
@@ -74,8 +74,8 @@ export const EVServices: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+            <div className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Sparkles className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Certified Pre-Owned Program</h3>
@@ -85,7 +85,7 @@ export const EVServices: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-14 p-8 sm:p-12 rounded-3xl bg-white border-2 border-[#4D9900]/30 text-center shadow-md">
+          <div className="mt-14 p-8 sm:p-12 rounded-3xl bg-white border-2 border-[#35C759]/30 text-center shadow-md">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101828] font-heading">
               Ready to Experience the Vivtron Advantage?
             </h2>
@@ -95,7 +95,7 @@ export const EVServices: React.FC = () => {
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
                 onClick={() => navigate('/ev/contact')}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#4D9900] hover:bg-[#408000] text-white font-bold text-sm shadow-md shadow-[#4D9900]/25 transition cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#35C759] hover:bg-[#2eb44e] text-white font-bold text-sm shadow-md shadow-[#35C759]/25 transition cursor-pointer"
               >
                 Schedule Drive Experience
               </button>

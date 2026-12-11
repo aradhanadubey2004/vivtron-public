@@ -57,7 +57,7 @@ export const EVAbout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#4D9900] selection:text-white">
+    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#35C759] selection:text-white">
       <EVNavbar />
 
       <main className="flex-1 py-12 sm:py-20">
@@ -71,7 +71,7 @@ export const EVAbout: React.FC = () => {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/40 to-transparent flex flex-col justify-end p-8 sm:p-12">
-                <span className="text-[#4D9900] text-xs font-bold uppercase tracking-widest font-mono bg-white/95 px-3 py-1 rounded-full w-fit mb-2 shadow-xs">
+                <span className="text-[#35C759] text-xs font-bold uppercase tracking-widest font-mono bg-white/95 px-3 py-1 rounded-full w-fit mb-2 shadow-xs">
                   Est. 2016 • Ride the Spirit of Bharat
                 </span>
                 <h1 className="text-3xl sm:text-5xl font-extrabold text-white mt-1 font-heading drop-shadow-md">
@@ -84,7 +84,7 @@ export const EVAbout: React.FC = () => {
           {/* Real Company Story */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="space-y-4">
-              <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">
+              <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">
                 Our Story & Vision
               </span>
               <h2 className="text-3xl font-extrabold text-[#101828] font-heading">
@@ -102,15 +102,15 @@ export const EVAbout: React.FC = () => {
 
               <div className="pt-4 border-t border-slate-200 space-y-2 text-xs text-slate-700">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#4D9900]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#35C759]" />
                   <span>Climate-tech electric vehicle manufacturing with a sustainable approach</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#4D9900]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#35C759]" />
                   <span>Exceptional quality control and dedicated after-sales service network</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#4D9900]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#35C759]" />
                   <span>Backed by Digiipay financial technology ecosystems</span>
                 </div>
               </div>
@@ -132,9 +132,9 @@ export const EVAbout: React.FC = () => {
               data-aos="fade-up"
               data-aos-duration="900"
               data-aos-delay="100"
-              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition"
+              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Target className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Ride the Spirit of Bharat</h3>
@@ -147,9 +147,9 @@ export const EVAbout: React.FC = () => {
               data-aos="fade-up"
               data-aos-duration="900"
               data-aos-delay="200"
-              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition"
+              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Leaf className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Clean Green Future</h3>
@@ -162,9 +162,9 @@ export const EVAbout: React.FC = () => {
               data-aos="fade-up"
               data-aos-duration="900"
               data-aos-delay="300"
-              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition"
+              className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF3E5] text-[#35C759] flex items-center justify-center mb-6">
                 <Award className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-[#101828] mb-2 font-heading">Unmatched After-Sales</h3>
@@ -179,7 +179,7 @@ export const EVAbout: React.FC = () => {
             <div className="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up" data-aos-duration="800">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading tracking-tight">
                 <span className="text-[#101828]">Company </span>
-                <span className="text-[#4D9900]">Leadership</span>
+                <span className="text-[#35C759]">Leadership</span>
               </h2>
             </div>
 
@@ -190,7 +190,7 @@ export const EVAbout: React.FC = () => {
                   data-aos={leader.aos}
                   data-aos-duration="1000"
                   data-aos-easing="ease-out-cubic"
-                  className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 text-center flex flex-col items-center shadow-md shadow-slate-200/40 hover:shadow-xl hover:shadow-[#4D9900]/10 hover:-translate-y-1 transition-all duration-300"
+                  className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 text-center flex flex-col items-center shadow-md shadow-slate-200/40 hover:shadow-xl hover:shadow-[#35C759]/10 hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Photo Container */}
                   <div className="w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100">
@@ -207,7 +207,7 @@ export const EVAbout: React.FC = () => {
                     <h3 className="text-base sm:text-lg font-extrabold text-[#101828] tracking-tight font-heading leading-tight">
                       {leader.name}
                     </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-[#4D9900] mt-0.5">
+                    <p className="text-xs sm:text-sm font-medium text-slate-600 mt-0.5">
                       {leader.role}
                     </p>
                   </div>
@@ -218,7 +218,7 @@ export const EVAbout: React.FC = () => {
                       href={leader.facebook}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="Facebook"
                     >
                       f
@@ -227,7 +227,7 @@ export const EVAbout: React.FC = () => {
                       href={leader.twitter}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="X / Twitter"
                     >
                       𝕏
@@ -236,7 +236,7 @@ export const EVAbout: React.FC = () => {
                       href={leader.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white font-bold flex items-center justify-center text-xs transition shadow-xs"
                       title="LinkedIn"
                     >
                       in
@@ -245,7 +245,7 @@ export const EVAbout: React.FC = () => {
                       href={leader.instagram}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#4D9900] text-white flex items-center justify-center transition shadow-xs"
+                      className="w-8 h-8 rounded-full bg-[#101828] hover:bg-[#35C759] text-white flex items-center justify-center transition shadow-xs"
                       title="Instagram"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -265,12 +265,12 @@ export const EVAbout: React.FC = () => {
             className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm"
           >
             <div className="space-y-2">
-              <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">
+              <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">
                 Corporate Headquarters
               </span>
               <h3 className="text-2xl font-bold text-[#101828] font-heading">Vivtron Motors Pvt. Ltd.</h3>
               <p className="text-xs text-slate-700 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#4D9900] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#35C759] shrink-0" />
                 <span>Chand Saray, Gosaiganj, Near Amroha Dhaba, Infront of Old Cold Storage, Lucknow, Uttar Pradesh - 226501</span>
               </p>
             </div>
@@ -280,12 +280,12 @@ export const EVAbout: React.FC = () => {
                 href="tel:9511450719"
                 className="px-5 py-3 rounded-xl bg-[#EAF3E5] hover:bg-[#d8edd0] text-[#101828] text-xs font-bold flex items-center gap-2 border border-slate-200 shadow-sm"
               >
-                <Phone className="w-4 h-4 text-[#4D9900]" />
+                <Phone className="w-4 h-4 text-[#35C759]" />
                 <span>+91 9511450719</span>
               </a>
               <a
                 href="mailto:navodayahrs@gmail.com"
-                className="px-5 py-3 rounded-xl bg-[#4D9900] hover:bg-[#408000] text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-[#4D9900]/20"
+                className="px-5 py-3 rounded-xl bg-[#35C759] hover:bg-[#2eb44e] text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-[#35C759]/20"
               >
                 <Mail className="w-4 h-4" />
                 <span>navodayahrs@gmail.com</span>

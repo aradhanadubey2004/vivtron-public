@@ -212,14 +212,14 @@ export const EVProducts: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#4D9900] selection:text-white">
+    <div className="min-h-screen bg-[#f8fbf6] text-slate-800 flex flex-col selection:bg-[#35C759] selection:text-white">
       <EVNavbar />
 
       <main className="flex-1 py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">
+            <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">
               Ride the Spirit of Bharat • 2026 Fleet
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#101828] mt-2 font-heading">
@@ -238,8 +238,8 @@ export const EVProducts: React.FC = () => {
                 onClick={() => setSelectedVehicle(v)}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition border cursor-pointer ${
                   selectedVehicle.id === v.id
-                    ? 'bg-[#4D9900] text-white border-[#4D9900] shadow-md shadow-[#4D9900]/25'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-[#4D9900]/50 hover:bg-[#EAF3E5]'
+                    ? 'bg-[#35C759] text-white border-[#35C759] shadow-md shadow-[#35C759]/25'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-[#35C759]/50 hover:bg-[#EAF3E5]'
                 }`}
               >
                 {v.name}
@@ -251,19 +251,19 @@ export const EVProducts: React.FC = () => {
           <div
             data-aos="fade-up"
             data-aos-duration="900"
-            className="rounded-3xl bg-white border-2 border-[#4D9900]/30 p-6 sm:p-12 shadow-xl mb-16"
+            className="rounded-3xl bg-white border-2 border-[#35C759]/30 p-6 sm:p-12 shadow-xl mb-16"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               {/* Left Column: Details */}
               <div className="space-y-5">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-[#EAF3E5] text-[#4D9900] text-xs font-mono font-bold uppercase">
+                  <span className="px-3 py-1 rounded-full bg-[#EAF3E5] text-[#35C759] text-xs font-mono font-bold uppercase">
                     {selectedVehicle.category}
                   </span>
                   <h2 className="text-3xl sm:text-5xl font-extrabold text-[#101828] mt-2 font-heading">
                     {selectedVehicle.name}
                   </h2>
-                  <p className="text-[#4D9900] text-xs sm:text-sm font-bold mt-1">{selectedVehicle.tagline}</p>
+                  <p className="text-[#35C759] text-xs sm:text-sm font-bold mt-1">{selectedVehicle.tagline}</p>
                 </div>
 
                 <p className="text-slate-600 text-sm leading-relaxed">
@@ -274,7 +274,7 @@ export const EVProducts: React.FC = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 sm:p-5 rounded-2xl bg-[#f4f9f0] border border-[#EAF3E5] text-xs shadow-xs">
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">Motor Power</span>
-                    <p className="font-extrabold text-[#4D9900] text-sm font-heading">{selectedVehicle.motorPower}</p>
+                    <p className="font-extrabold text-[#35C759] text-sm font-heading">{selectedVehicle.motorPower}</p>
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">Controller</span>
@@ -282,7 +282,7 @@ export const EVProducts: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">Payload Capacity</span>
-                    <p className="font-extrabold text-[#4D9900] text-sm font-heading">{selectedVehicle.loadingCapacity}</p>
+                    <p className="font-extrabold text-[#35C759] text-sm font-heading">{selectedVehicle.loadingCapacity}</p>
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">Braking System</span>
@@ -294,7 +294,7 @@ export const EVProducts: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block font-medium">Suspension</span>
-                    <p className="font-bold text-[#4D9900]">{selectedVehicle.suspension}</p>
+                    <p className="font-bold text-[#35C759]">{selectedVehicle.suspension}</p>
                   </div>
                 </div>
 
@@ -303,7 +303,7 @@ export const EVProducts: React.FC = () => {
                   <h4 className="text-xs font-bold text-[#101828] uppercase tracking-wider">Vehicle Highlights</h4>
                   {selectedVehicle.features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
-                      <div className="w-4 h-4 rounded-full bg-[#EAF3E5] text-[#4D9900] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-4 h-4 rounded-full bg-[#EAF3E5] text-[#35C759] flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3" />
                       </div>
                       <span>{feat}</span>
@@ -315,7 +315,7 @@ export const EVProducts: React.FC = () => {
                 <div className="pt-3 flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={() => navigate('/ev/contact')}
-                    className="px-8 py-3.5 rounded-xl bg-[#4D9900] hover:bg-[#408000] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#4D9900]/20 transition hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
+                    className="px-8 py-3.5 rounded-xl bg-[#35C759] hover:bg-[#2eb44e] text-white font-bold text-sm tracking-wide shadow-lg shadow-[#35C759]/20 transition hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Book Test Ride for {selectedVehicle.name}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -334,19 +334,19 @@ export const EVProducts: React.FC = () => {
               <div className="p-8 rounded-2xl bg-[#f8fbf6] border border-slate-200 shadow-sm flex flex-col items-center justify-center relative">
                 <div className="w-full flex justify-between items-center text-xs text-slate-500 font-mono mb-4">
                   <span className="font-bold text-[#101828]">MODEL: {selectedVehicle.name}</span>
-                  <span className="text-[#4D9900] font-bold bg-[#EAF3E5] px-2.5 py-1 rounded-full">BHARAT CERTIFIED</span>
+                  <span className="text-[#35C759] font-bold bg-[#EAF3E5] px-2.5 py-1 rounded-full">BHARAT CERTIFIED</span>
                 </div>
 
                 <div className="h-72 w-full flex items-center justify-center py-4 bg-white rounded-xl">
                   <img
                     src={selectedVehicle.image}
                     alt={selectedVehicle.name}
-                    className="max-h-64 max-w-full object-contain filter drop-shadow-[0_15px_30px_rgba(77,153,0,0.22)] transition duration-300 hover:scale-105"
+                    className="max-h-64 max-w-full object-contain filter drop-shadow-[0_15px_30px_rgba(53, 199, 89,0.22)] transition duration-300 hover:scale-105"
                   />
                 </div>
 
                 <div className="w-full mt-4 pt-4 border-t border-slate-200 text-center">
-                  <span className="text-xs font-mono text-[#4D9900] font-bold uppercase">
+                  <span className="text-xs font-mono text-[#35C759] font-bold uppercase">
                     {selectedVehicle.name} • {selectedVehicle.tagline}
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export const EVProducts: React.FC = () => {
           {/* Genuine EV Powertrain Kits & Components Section */}
           <section className="mt-16 pt-12 border-t border-slate-200">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-[#4D9900] text-xs font-bold uppercase tracking-wider font-mono">Genuine Components</span>
+              <span className="text-[#35C759] text-xs font-bold uppercase tracking-wider font-mono">Genuine Components</span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#101828] mt-1 font-heading">
                 Vivtron EV Power Components & Kits
               </h3>
@@ -371,7 +371,7 @@ export const EVProducts: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="100"
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition text-center"
+                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition text-center"
               >
                 <div className="h-44 w-full rounded-xl bg-[#f8fbf6] mb-4 p-3 flex items-center justify-center overflow-hidden border border-slate-100">
                   <img src="/images/bms-600x333.jpg" alt="Smart BMS" className="h-full w-auto object-contain hover:scale-105 transition" />
@@ -386,7 +386,7 @@ export const EVProducts: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="200"
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition text-center"
+                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition text-center"
               >
                 <div className="h-44 w-full rounded-xl bg-[#f8fbf6] mb-4 p-3 flex items-center justify-center overflow-hidden border border-slate-100">
                   <img src="/images/charger1.jpg" alt="Intelligent Charger" className="h-full w-auto object-contain hover:scale-105 transition" />
@@ -401,7 +401,7 @@ export const EVProducts: React.FC = () => {
                 data-aos="fade-up"
                 data-aos-duration="800"
                 data-aos-delay="300"
-                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#4D9900] shadow-sm hover:shadow-lg transition text-center"
+                className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-[#35C759] shadow-sm hover:shadow-lg transition text-center"
               >
                 <div className="h-44 w-full rounded-xl bg-[#f8fbf6] mb-4 p-3 flex items-center justify-center overflow-hidden border border-slate-100">
                   <img src="/images/dc-motors.png" alt="Brushless Motor" className="h-full w-auto object-contain hover:scale-105 transition" />

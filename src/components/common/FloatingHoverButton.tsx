@@ -97,7 +97,7 @@ export const FloatingHoverButton: React.FC<FloatingHoverButtonProps> = ({
         >
           <div
             className={`w-5 h-5 rounded-full text-white flex items-center justify-center text-[10px] shadow-xs group-hover:rotate-12 transition-transform ${
-              isEVCS ? 'bg-[#4D9900]' : 'bg-[#082B59]'
+              isEVCS ? 'bg-[#35C759]' : 'bg-[#082B59]'
             }`}
           >
             {isEVCS ? <Leaf className="w-2.5 h-2.5" /> : <Zap className="w-2.5 h-2.5 text-[#35C759]" />}
@@ -105,7 +105,7 @@ export const FloatingHoverButton: React.FC<FloatingHoverButtonProps> = ({
           <span
             className={`transition-colors ${
               isEVCS
-                ? 'text-slate-700 dark:text-slate-200 group-hover:text-[#4D9900]'
+                ? 'text-slate-700 dark:text-slate-200 group-hover:text-[#35C759]'
                 : 'text-slate-700 dark:text-slate-200 group-hover:text-[#082B59] dark:group-hover:text-blue-400'
             }`}
           >
@@ -113,7 +113,7 @@ export const FloatingHoverButton: React.FC<FloatingHoverButtonProps> = ({
           </span>
           <span
             className={`w-2 h-2 rounded-full animate-pulse ${
-              isEVCS ? 'bg-[#4D9900]' : 'bg-[#35C759]'
+              isEVCS ? 'bg-[#35C759]' : 'bg-[#35C759]'
             }`}
           ></span>
         </button>
