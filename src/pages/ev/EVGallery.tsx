@@ -17,8 +17,35 @@ export const EVGallery: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // 28 Authentic Vivtron Photographs from Showrooms, Production Floor, Fleet and Station Launches
+  // 31 Authentic Vivtron Photographs from Showrooms, Production Floor, Fleet and Station Launches
   const galleryItems: GalleryItem[] = [
+    {
+      id: 29,
+      title: 'Vivtron 120kW Charging Hub Red Carpet Launch',
+      category: 'showrooms',
+      categoryLabel: 'Station Launch',
+      imageUrl: '/images/gallery/vivtron-120kw-station-red-carpet.jpg',
+      imagePosition: 'center 22%',
+      desc: 'Festive red carpet setup for the Vivtron 120kW DC fast charging station inauguration.',
+    },
+    {
+      id: 30,
+      title: 'Vivtron 120kW Fast Charger & Partner Visit',
+      category: 'tech',
+      categoryLabel: 'Hardware',
+      imageUrl: '/images/gallery/vivtron-120kw-station-partner.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Partner inspecting the newly deployed Vivtron 120kW dual-gun commercial charging terminal.',
+    },
+    {
+      id: 31,
+      title: 'Vivtron Leadership & Guests Station Launch',
+      category: 'showrooms',
+      categoryLabel: 'Event',
+      imageUrl: '/images/gallery/vivtron-station-launch-group.jpg',
+      imagePosition: 'center 20%',
+      desc: 'Vivtron founders, team, and dignitaries commemorating the new fast charging station launch.',
+    },
     {
       id: 24,
       title: 'Vivtron 120kW EVCS Grand Inauguration',
@@ -251,7 +278,7 @@ export const EVGallery: React.FC = () => {
   ];
 
   const categories = [
-    { id: 'all', label: 'All Photos (28)' },
+    { id: 'all', label: 'All Photos (31)' },
     { id: 'showrooms', label: 'Showrooms & Dealerships' },
     { id: 'vehicles', label: 'Electric Vehicles & Fleet' },
     { id: 'production', label: 'Factory & Assembly' },

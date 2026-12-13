@@ -112,8 +112,8 @@ export const EVFooter: React.FC = () => {
 
               <div className="flex items-center gap-3.5">
                 <Mail className="w-5 h-5 text-[#35C759] shrink-0" />
-                <a href="mailto:navodayahrs@gmail.com" className="hover:text-white transition font-medium">
-                  Email: navodayahrs@gmail.com
+                <a href="mailto:support@vivtronevcs.com" className="hover:text-white transition font-medium">
+                  Email: support@vivtronevcs.com
                 </a>
               </div>
             </div>

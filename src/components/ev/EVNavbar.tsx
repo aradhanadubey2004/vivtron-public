@@ -64,7 +64,7 @@ export const EVNavbar: React.FC = () => {
               className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#082B59] hover:bg-[#062247] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-bold text-sm tracking-wide rounded-full shadow-md shadow-[#082B59]/25 transition hover:scale-[1.03] active:scale-95 focus:ring-2 focus:ring-[#082B59] cursor-pointer"
               title="Book a Test Ride"
             >
-              <Gauge className="w-4 h-4 text-white" />
+              <Gauge className="w-4 h-4 text-[#35C759]" />
               <span>Book a Test Ride</span>
             </button>
           </div>
@@ -78,7 +78,7 @@ export const EVNavbar: React.FC = () => {
               title="Book a Test Ride"
               aria-label="Book a Test Ride"
             >
-              <Gauge className="w-4 h-4" />
+              <Gauge className="w-4 h-4 text-[#35C759]" />
             </button>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -125,7 +125,7 @@ export const EVNavbar: React.FC = () => {
               }}
               className="w-full text-center py-2.5 bg-[#082B59] hover:bg-[#062247] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-bold rounded-full text-sm shadow-md shadow-[#082B59]/20 flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Gauge className="w-4 h-4 text-white" />
+              <Gauge className="w-4 h-4 text-[#35C759]" />
               <span>Book a Test Ride</span>
             </button>
           </div>

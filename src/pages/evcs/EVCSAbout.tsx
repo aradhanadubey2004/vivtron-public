@@ -344,7 +344,7 @@ export const EVCSAbout: React.FC = () => {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-800 pt-3 border-t border-slate-100">
                   <p><strong>Phone:</strong> +91 9511450719 / +91 8929933680</p>
-                  <p><strong>Email:</strong> navodayahrs@gmail.com</p>
+                  <p><strong>Email:</strong> support@vivtronevcs.com</p>
                 </div>
               </div>
             </div>

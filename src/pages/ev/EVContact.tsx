@@ -127,7 +127,7 @@ export const EVContact: React.FC = () => {
                     <Clock className="w-4 h-4 text-[#35C759] shrink-0" />
                     <div>
                       <strong className="text-[#101828] block mb-0.5">Working Hours</strong>
-                      <span>Monday - Saturday: 9:30 AM to 6:30 PM IST</span>
+                      <span>Monday - Saturday: 10:30 AM to 7:30 PM IST</span>
                     </div>
                   </div>
                 </div>

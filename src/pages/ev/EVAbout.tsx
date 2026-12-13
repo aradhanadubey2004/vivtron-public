@@ -284,11 +284,11 @@ export const EVAbout: React.FC = () => {
                 <span>+91 9511450719</span>
               </a>
               <a
-                href="mailto:navodayahrs@gmail.com"
+                href="mailto:support@vivtronevcs.com"
                 className="px-5 py-3 rounded-xl bg-[#35C759] hover:bg-[#2eb44e] text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-[#35C759]/20"
               >
                 <Mail className="w-4 h-4" />
-                <span>navodayahrs@gmail.com</span>
+                <span>support@vivtronevcs.com</span>
               </a>
             </div>
           </div>

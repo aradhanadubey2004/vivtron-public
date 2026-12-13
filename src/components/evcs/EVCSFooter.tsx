@@ -164,8 +164,8 @@ export const EVCSFooter: React.FC = () => {
                 <div className="w-9 h-9 rounded-full border border-[#35C759] text-[#35C759] flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
-                <a href="mailto:navodayahrs@gmail.com" className="hover:text-[#35C759] transition-colors font-medium">
-                  navodayahrs@gmail.com
+                <a href="mailto:support@vivtronevcs.com" className="hover:text-[#35C759] transition-colors font-medium">
+                  support@vivtronevcs.com
                 </a>
               </div>
 

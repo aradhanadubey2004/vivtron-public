@@ -114,10 +114,10 @@ export const EVCSContact: React.FC = () => {
                     </div>
                     <h5 className="font-bold text-sm text-[#1a0f07] mb-1">Email</h5>
                     <a
-                      href="mailto:navodayahrs@gmail.com"
+                      href="mailto:support@vivtronevcs.com"
                       className="text-xs text-slate-700 font-semibold hover:text-[#458B00] transition truncate max-w-full"
                     >
-                      navodayahrs@gmail.com
+                      support@vivtronevcs.com
                     </a>
                   </div>
                 </div>
