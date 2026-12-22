@@ -4,120 +4,106 @@ import { EVCSNavbar } from '../../components/evcs/EVCSNavbar';
 import { EVCSFooter } from '../../components/evcs/EVCSFooter';
 import { api } from '../../services/api';
 import { Product } from '../../types';
-import { BatteryCharging, Cpu, Zap, Check, ArrowRight, ShieldCheck, Tag } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Tag } from 'lucide-react';
 import AOS from 'aos';
 
 const fallbackImageMap: Record<string, string> = {
+  'PROD-VIV-80': '/images/evcs/2026/05/FastCharge-Express-01-1-768x512-1.webp',
+  'PROD-VIV-120': '/images/gallery/vivtron-120kw-charger-showcase.jpg',
+  'PROD-VIV-240': '/images/evcs-solutions/retail-mall-charging.jpg',
   'PROD-VIV-360': '/images/evcs-hardware/hypercharge-360.jpg',
-  'PROD-VIV-180': '/images/evcs-hardware/rapidpulse-180.jpg',
-  'PROD-VIV-60': '/images/evcs-hardware/urbanfleet-60.jpg',
-  'PROD-VIV-22': '/images/evcs-hardware/prowall-22.jpg',
-  'PROD-VIV-DEPOT': '/images/evcs-hardware/megadepot-600.jpg',
-  'PROD-VIV-240': '/images/evcs-solutions/highway-supercharger.jpg',
-  'PROD-VIV-DEPOT-120': '/images/evcs-solutions/fleet-charging.jpg',
-  'PROD-VIV-HOME-7': '/images/evcs-hardware/prowall-22.jpg',
-  'Commercial Hub': '/images/evcs-hardware/hypercharge-360.jpg',
-  'DC Fast': '/images/evcs-hardware/rapidpulse-180.jpg',
-  'AC Wallbox': '/images/evcs-hardware/prowall-22.jpg',
-  'Fleet Depot': '/images/evcs-hardware/megadepot-600.jpg',
+  'PROD-VIV-HUB-1000': '/images/evcs-cover-banner.jpg',
+  'PROD-VIV-HUB-2000': '/images/evcs-solutions/highway-supercharger.jpg',
+  'Commercial Hub': '/images/evcs-cover-banner.jpg',
+  'DC Fast': '/images/evcs-hardware/hypercharge-360.jpg',
+};
+
+const HIDDEN_CATEGORIES = new Set(['ac wallbox', 'fleet depot']);
+const HIDDEN_PRODUCT_CODES = new Set([
+  'PROD-VIV-22',
+  'PROD-VIV-HOME-7',
+  'PROD-VIV-DEPOT',
+  'PROD-VIV-DEPOT-120',
+]);
+
+const isVisibleProduct = (p: Product): boolean => {
+  const cat = (p.category || '').trim().toLowerCase();
+  const code = (p.product_code || '').trim().toUpperCase();
+  return !HIDDEN_CATEGORIES.has(cat) && !HIDDEN_PRODUCT_CODES.has(code);
 };
 
 const defaultProducts: Product[] = [
   {
     id: 1,
+    product_code: 'PROD-VIV-80',
+    name: 'Vivtron RapidCharge 80 kW',
+    category: 'DC Fast',
+    power_rating: '80 kW DC Fast',
+    price: 16500.00,
+    stock_status: 'In Stock',
+    description: 'High-efficiency 80 kW dual-gun CCS2 DC fast charger engineered for urban hubs, commercial complexes, and highway pit-stops.',
+    specs: { voltage: '200-1000V DC', efficiency: '95.5%', screen: '10.1" Touch Display', cableLength: '5.0m Dual CCS2', protocol: 'OCPP 1.6J / 2.0.1' },
+    image: '/images/evcs/2026/05/FastCharge-Express-01-1-768x512-1.webp'
+  },
+  {
+    id: 2,
+    product_code: 'PROD-VIV-120',
+    name: 'Vivtron FastCharge 120 kW',
+    category: 'DC Fast',
+    power_rating: '120 kW DC Fast',
+    price: 22500.00,
+    stock_status: 'In Stock',
+    description: 'Flagship 120 kW DC fast charging station with simultaneous dual-vehicle dynamic load sharing and rugged all-weather IP55 enclosure.',
+    specs: { voltage: '200-1000V DC', efficiency: '95.8%', screen: '10.1" Sunlight Readable', cableLength: '5.0m Dual CCS2', protocol: 'OCPP 1.6J / 2.0.1' },
+    image: '/images/gallery/vivtron-120kw-charger-showcase.jpg'
+  },
+  {
+    id: 3,
+    product_code: 'PROD-VIV-240',
+    name: 'Vivtron UltraCharge 240 kW',
+    category: 'DC Fast',
+    power_rating: '240 kW DC Fast',
+    price: 36000.00,
+    stock_status: 'In Stock',
+    description: 'High-power 240 kW commercial corridor DC fast charger built for continuous back-to-back expressway and fleet turnaround charging.',
+    specs: { voltage: '150-1000V DC', efficiency: '96.2%', screen: '12.1" HD Touch', cableLength: '5.0m Dual CCS2', protocol: 'OCPP 2.0.1 / ISO 15118' },
+    image: '/images/evcs-solutions/retail-mall-charging.jpg'
+  },
+  {
+    id: 4,
     product_code: 'PROD-VIV-360',
-    name: 'Vivtron HyperCharge 360',
-    category: 'Commercial Hub',
-    power_rating: '360 kW Dual-Cabinet',
+    name: 'Vivtron HyperCharge 360 kW',
+    category: 'DC Fast',
+    power_rating: '360 kW DC Fast',
     price: 48500.00,
     stock_status: 'In Stock',
-    description: 'Flagship ultra-fast DC fast charging station with liquid-cooled cables and dynamic power sharing up to 500A.',
+    description: 'Ultra-fast 360 kW split-cabinet DC charger with liquid-cooled cables and intelligent dynamic power matrix up to 500A output.',
     specs: { voltage: '200-1000V DC', efficiency: '96.5%', screen: '15.6" Sunlight Readable Touch', cableLength: '5.5m Liquid Cooled', protocol: 'OCPP 2.0.1 / ISO 15118' },
     image: '/images/evcs-hardware/hypercharge-360.jpg'
   },
   {
-    id: 2,
-    product_code: 'PROD-VIV-180',
-    name: 'Vivtron RapidPulse 180',
-    category: 'DC Fast',
-    power_rating: '180 kW Modular',
-    price: 28900.00,
-    stock_status: 'In Stock',
-    description: 'Compact high-reliability DC fast charger ideal for retail plazas, fleet depots, and highway corridors.',
-    specs: { voltage: '150-1000V DC', efficiency: '95.8%', screen: '10.1" Touch', cableLength: '4.8m Air Cooled', protocol: 'OCPP 1.6J / 2.0.1' },
-    image: '/images/evcs-hardware/rapidpulse-180.jpg'
-  },
-  {
-    id: 3,
-    product_code: 'PROD-VIV-60',
-    name: 'Vivtron UrbanFleet 60',
-    category: 'DC Fast',
-    power_rating: '60 kW Compact',
-    price: 14200.00,
-    stock_status: 'In Stock',
-    description: 'Wall-mountable or pedestal DC fast charger engineered for commercial fleets and overnight turnaround.',
-    specs: { voltage: '200-920V DC', efficiency: '95.2%', screen: '7" Display', cableLength: '4.0m', protocol: 'OCPP 1.6J' },
-    image: '/images/evcs-hardware/urbanfleet-60.jpg'
-  },
-  {
-    id: 4,
-    product_code: 'PROD-VIV-22',
-    name: 'Vivtron ProWall 22',
-    category: 'AC Wallbox',
-    power_rating: '22 kW Three-Phase',
-    price: 1850.00,
-    stock_status: 'In Stock',
-    description: 'Smart AC commercial charging station with integrated RFID, Wi-Fi/4G, and dynamic load balancing.',
-    specs: { voltage: '400V AC 3-Phase', efficiency: '99.1%', screen: 'LED Matrix + App', cableLength: '7.0m Type 2', protocol: 'OCPP 1.6J' },
-    image: '/images/evcs-hardware/prowall-22.jpg'
-  },
-  {
     id: 5,
-    product_code: 'PROD-VIV-DEPOT',
-    name: 'Vivtron MegaDepot Pantograph 600',
-    category: 'Fleet Depot',
-    power_rating: '600 kW Inverted Pantograph',
-    price: 89000.00,
+    product_code: 'PROD-VIV-HUB-1000',
+    name: 'Vivtron Commercial Charging Hub (600 kW – 1000 kW)',
+    category: 'Commercial Hub',
+    power_rating: '600 kW – 1000 kW Hub',
+    price: 125000.00,
     stock_status: 'Built to Order',
-    description: 'Heavy-duty automated overhead bus and truck charging system with automated connection in under 15 seconds.',
-    specs: { voltage: '400-1000V DC', efficiency: '97.0%', screen: 'Industrial HMI Telemetry', cableLength: 'Overhead Mast', protocol: 'ISO 15118-20 / OCPP 2.0.1' },
-    image: '/images/evcs-hardware/megadepot-600.jpg'
+    description: 'Turnkey 600 kW to 1000 kW multi-bay commercial charging hub with centralized power cabinet, HT transformer integration, and solar-ready canopy.',
+    specs: { voltage: '11kV/33kV HT Input', efficiency: '96.8%', screen: 'Central NOC Telemetry', cableLength: '8–12 Multi-Bay CCS2', protocol: 'OCPP 2.0.1 / ISO 15118' },
+    image: '/images/evcs-cover-banner.jpg'
   },
   {
     id: 6,
-    product_code: 'PROD-VIV-240',
-    name: 'Vivtron Highway Express 240',
+    product_code: 'PROD-VIV-HUB-2000',
+    name: 'Vivtron Mega Charging Hub (1200 kW – 2000 kW)',
     category: 'Commercial Hub',
-    power_rating: '240 kW Dual Gun',
-    price: 36000.00,
-    stock_status: 'In Stock',
-    description: 'High-power commercial highway plaza DC charger engineered for continuous back-to-back fast charging on expressway corridors.',
-    specs: { voltage: '150-1000V DC', efficiency: '96.2%', screen: '12" High Brightness Display', cableLength: '5.0m Dual CCS2', protocol: 'OCPP 1.6J / 2.0.1' },
+    power_rating: '1200 kW – 2000 kW Hub',
+    price: 245000.00,
+    stock_status: 'Built to Order',
+    description: 'Enterprise-scale 1200 kW to 2000 kW highway & heavy-fleet mega hub featuring BESS integration, dynamic grid balancing, and multi-vehicle ultra-fast bays.',
+    specs: { voltage: '33kV HT Substation', efficiency: '97.2%', screen: '24/7 Cloud NOC + Local HMI', cableLength: '16–24 Ultra-Fast Bays', protocol: 'OCPP 2.0.1 / Smart Grid API' },
     image: '/images/evcs-solutions/highway-supercharger.jpg'
-  },
-  {
-    id: 7,
-    product_code: 'PROD-VIV-DEPOT-120',
-    name: 'Vivtron FleetHub Depot 120',
-    category: 'Fleet Depot',
-    power_rating: '120 kW Fleet Dual Dispenser',
-    price: 22500.00,
-    stock_status: 'In Stock',
-    description: 'Engineered for logistics delivery hubs and commercial fleets with automated overnight scheduled charging and telematics.',
-    specs: { voltage: '200-920V DC', efficiency: '95.6%', screen: '8" Rugged Touchscreen', cableLength: '5.0m Heavy Duty', protocol: 'OCPP 1.6J / Fleet API' },
-    image: '/images/evcs-solutions/fleet-charging.jpg'
-  },
-  {
-    id: 8,
-    product_code: 'PROD-VIV-HOME-7',
-    name: 'Vivtron HomeSmart 7.4',
-    category: 'AC Wallbox',
-    power_rating: '7.4 kW Single-Phase',
-    price: 950.00,
-    stock_status: 'In Stock',
-    description: 'Compact residential and society EV charger with mobile app scheduling, solar integration, and RFID access.',
-    specs: { voltage: '230V AC Single-Phase', efficiency: '99.3%', screen: 'LED Ring Indicator', cableLength: '5.0m Type 2', protocol: 'Wi-Fi / Bluetooth / OCPP' },
-    image: '/images/evcs-hardware/prowall-22.jpg'
   }
 ];
 
@@ -131,40 +117,38 @@ export const EVCSProducts: React.FC = () => {
     api.public.getProducts()
       .then((res) => {
         if (res.success && res.data && res.data.length > 0) {
-          const mapped = res.data.map(p => ({
-            ...p,
-            image: p.image || fallbackImageMap[p.product_code] || fallbackImageMap[p.category] || '/images/evcs-hardware/hypercharge-360.jpg'
-          }));
-          setProducts(mapped);
+          const filteredApiProducts = res.data.filter(isVisibleProduct);
+          if (filteredApiProducts.length > 0) {
+            const mapped = filteredApiProducts.map(p => ({
+              ...p,
+              image: p.image || fallbackImageMap[p.product_code] || fallbackImageMap[p.category] || '/images/evcs-hardware/hypercharge-360.jpg'
+            }));
+            setProducts(mapped);
+          } else {
+            setProducts(defaultProducts);
+          }
         } else {
-          setProducts([]);
+          setProducts(defaultProducts);
         }
       })
       .catch((err) => {
         console.warn('Products fetch error', err);
-        setProducts([]);
+        setProducts(defaultProducts);
       })
       .finally(() => setLoading(false));
   }, []);
 
-  const categories = ['All', 'Commercial Hub', 'DC Fast', 'AC Wallbox', 'Fleet Depot'];
+  const categories = ['All', 'Commercial Hub', 'DC Fast'];
+
+  const visibleProducts = products.filter(isVisibleProduct);
 
   const filteredProducts = selectedCategory === 'All'
-    ? products
-    : products.filter(p => p.category === selectedCategory);
+    ? visibleProducts
+    : visibleProducts.filter(p => (p.category || '').trim().toLowerCase() === selectedCategory.toLowerCase());
 
   useEffect(() => {
     AOS.refresh();
   }, [filteredProducts, loading]);
-
-  const parseSpecs = (specs: any) => {
-    if (typeof specs === 'object' && specs !== null) return specs;
-    try {
-      return JSON.parse(specs || '{}');
-    } catch {
-      return {};
-    }
-  };
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col selection:bg-[#082B59] selection:text-white">
@@ -172,20 +156,17 @@ export const EVCSProducts: React.FC = () => {
 
       <main className="flex-1 py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up" data-aos-duration="800">
+          <div className="text-center max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-duration="800">
             <span className="text-[#082B59] text-xs font-bold uppercase tracking-wider font-mono">
               Hardware & Dispensers • In-House Manufacturing
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-[#082B59] mt-2 font-heading">
               EVCS Charging Hardware Catalog
             </h1>
-            <p className="mt-4 text-base text-slate-600">
-              Commercial-grade, ruggedized, and future-proof charging equipment designed for 24/7 continuous operation in all Indian climates.
-            </p>
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-12" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
+          <div className={`flex flex-wrap items-center justify-center gap-2 ${selectedCategory === 'Commercial Hub' ? 'mb-6' : 'mb-12'}`} data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -200,6 +181,20 @@ export const EVCSProducts: React.FC = () => {
               </button>
             ))}
           </div>
+
+          {selectedCategory === 'Commercial Hub' && (
+            <div
+              className="max-w-3xl mx-auto mb-10 px-5 py-3.5 rounded-2xl bg-[#082B59]/5 border border-[#082B59]/20 text-center shadow-xs"
+              data-aos="fade-up"
+              data-aos-delay="150"
+              data-aos-duration="800"
+            >
+              <p className="text-xs sm:text-sm font-semibold text-[#082B59]">
+                <span className="text-[#35C759] font-extrabold mr-1.5">*</span>
+                We are capable of customizing machines as per society needs.
+              </p>
+            </div>
+          )}
 
           {/* Products Grid */}
           {loading ? (
@@ -220,7 +215,6 @@ export const EVCSProducts: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {filteredProducts.map((prod, idx) => {
-                const specsObj = parseSpecs(prod.specs);
                 const prodImg = prod.image || fallbackImageMap[prod.product_code] || fallbackImageMap[prod.category] || '/images/evcs-hardware/hypercharge-360.jpg';
 
                 return (
@@ -237,7 +231,7 @@ export const EVCSProducts: React.FC = () => {
                         <img
                           src={prodImg}
                           alt={prod.name}
-                          className="w-full h-full object-contain sm:object-cover rounded-xl group-hover:scale-106 transition-transform duration-500"
+                          className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500"
                         />
                         
                         {/* Top Floating Badges */}
@@ -268,47 +262,9 @@ export const EVCSProducts: React.FC = () => {
                         {prod.name}
                       </h3>
                       
-                      <p className="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 mt-2.5 mb-6 leading-relaxed">
                         {prod.description}
                       </p>
-
-                      {/* Technical Specs Breakdown */}
-                      <div className="my-6 p-4 rounded-2xl bg-white border border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs shadow-xs">
-                        {specsObj.voltage && (
-                          <div>
-                            <span className="text-slate-500 block text-[10px] uppercase font-medium">Voltage</span>
-                            <span className="font-bold text-slate-900">{specsObj.voltage}</span>
-                          </div>
-                        )}
-                        {specsObj.efficiency && (
-                          <div>
-                            <span className="text-slate-500 block text-[10px] uppercase font-medium">Efficiency</span>
-                            <span className="font-bold text-[#35C759]">{specsObj.efficiency}</span>
-                          </div>
-                        )}
-                        {specsObj.protocol && (
-                          <div>
-                            <span className="text-slate-500 block text-[10px] uppercase font-medium">Protocols</span>
-                            <span className="font-bold text-[#082B59]">{specsObj.protocol}</span>
-                          </div>
-                        )}
-                        {specsObj.screen && (
-                          <div>
-                            <span className="text-slate-500 block text-[10px] uppercase font-medium">Display UI</span>
-                            <span className="font-semibold text-slate-800">{specsObj.screen}</span>
-                          </div>
-                        )}
-                        {specsObj.cableLength && (
-                          <div>
-                            <span className="text-slate-500 block text-[10px] uppercase font-medium">Cable Type</span>
-                            <span className="font-semibold text-slate-800">{specsObj.cableLength}</span>
-                          </div>
-                        )}
-                        <div>
-                          <span className="text-slate-500 block text-[10px] uppercase font-medium">Pricing Est.</span>
-                          <span className="font-extrabold text-[#082B59]">₹{(prod.price * 80).toLocaleString()}</span>
-                        </div>
-                      </div>
                     </div>
 
                     <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
