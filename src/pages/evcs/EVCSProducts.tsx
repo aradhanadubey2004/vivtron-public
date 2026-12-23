@@ -9,7 +9,7 @@ import AOS from 'aos';
 
 const fallbackImageMap: Record<string, string> = {
   'PROD-VIV-80': '/images/evcs/2026/05/FastCharge-Express-01-1-768x512-1.webp',
-  'PROD-VIV-120': '/images/gallery/vivtron-120kw-charger-showcase.jpg',
+  'PROD-VIV-120': '/images/gallery/vivtron-120kw-station-red-carpet.jpg',
   'PROD-VIV-240': '/images/evcs-solutions/retail-mall-charging.jpg',
   'PROD-VIV-360': '/images/evcs-hardware/hypercharge-360.jpg',
   'PROD-VIV-HUB-1000': '/images/evcs-cover-banner.jpg',
@@ -55,7 +55,7 @@ const defaultProducts: Product[] = [
     stock_status: 'In Stock',
     description: 'Flagship 120 kW DC fast charging station with simultaneous dual-vehicle dynamic load sharing and rugged all-weather IP55 enclosure.',
     specs: { voltage: '200-1000V DC', efficiency: '95.8%', screen: '10.1" Sunlight Readable', cableLength: '5.0m Dual CCS2', protocol: 'OCPP 1.6J / 2.0.1' },
-    image: '/images/gallery/vivtron-120kw-charger-showcase.jpg'
+    image: '/images/gallery/vivtron-120kw-station-red-carpet.jpg'
   },
   {
     id: 3,
